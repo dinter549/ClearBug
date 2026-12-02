@@ -1,0 +1,88 @@
+{
+  "startedAtUTC": "2026-12-02T15:22:59.115Z",
+  "browser": "151.0.7922.34",
+  "node": "v26.14.0",
+  "extensionId": "ggakdlkjledcplbiecdaoipabeblmboo",
+  "reportId": "ef74ecc9-b3d5-4d03-862c-0a0cb3fc87e7",
+  "before": {
+    "quantity": "1",
+    "total": "1 200 ₽",
+    "price": "1 200 ₽ / штука"
+  },
+  "observed": {
+    "quantity": "2",
+    "total": "2 500 ₽",
+    "price": "1 200 ₽ / штука"
+  },
+  "manualReproduction": "not checked by human",
+  "sourceVersions": [
+    {
+      "path": "extension/background.mjs",
+      "sha256": "8ec7065ea60d77cebb66d532c27f343f93d12cb2919a504da5eced8023f59311"
+    },
+    {
+      "path": "extension/collector.js",
+      "sha256": "a08bd6671f6d78b737b76eb0c05d5179a169d3e81df14cc0ee76a8ad776c6e6f"
+    },
+    {
+      "path": "extension/editor.html",
+      "sha256": "3ed36f03f63732b405d9f852f05b2027203d101df00b96c60da2d7c9ce1c0d3a"
+    },
+    {
+      "path": "extension/editor.mjs",
+      "sha256": "280e546b637a304beb5f8334a3e46cc652952252a156ba8dbc4fb99b8fa148f9"
+    },
+    {
+      "path": "extension/manifest.json",
+      "sha256": "a224f486372e97b00a73920e75133ac3422148273b5cd10e5e97cf12a5b910c6"
+    },
+    {
+      "path": "extension/model.mjs",
+      "sha256": "b2ec38ebaf26459c2ded28cf33a914188d5dd1f815b190f4bf308554312e243b"
+    },
+    {
+      "path": "extension/page-errors.js",
+      "sha256": "e3c48f51e898aac7c316fd2f92ad98d5a83ca89c9a6ab5248acdcab993efb478"
+    },
+    {
+      "path": "extension/popup.html",
+      "sha256": "85bbc499511b0eeef9bc597e7e05b8d213fd2808e490f4b2b968d3b2af892a97"
+    },
+    {
+      "path": "extension/popup.js",
+      "sha256": "526544d2e615f398c1c8c5327c42eb62338849cdd39bbbef41ab9901d1479d7a"
+    },
+    {
+      "path": "extension/styles.css",
+      "sha256": "25b00c0c56fd64343db6d47aa86ef8688dace5386f1dcb86c7bba7f8fb8af44d"
+    },
+    {
+      "path": "server/app.mjs",
+      "sha256": "a0186fa1b671a3d0ae0d86f3d3e15596bc0310f201c0eb35db3c8e4f22a3fb7f"
+    },
+    {
+      "path": "server/config.mjs",
+      "sha256": "52398e884158aa47afbabab2f33e4b975fb1eacc50b3a264babdd114416766c5"
+    },
+    {
+      "path": "server/index.mjs",
+      "sha256": "7d1ac3751aef97557e01fef8e66ad07be9067c32af8967c838a95578687cc497"
+    },
+    {
+      "path": "server/protocol.mjs",
+      "sha256": "329e2650c93270c4c6fdffc2c797e47a6f14c00dff2dec500a485309346ef8c0"
+    },
+    {
+      "path": "demo/demo.js",
+      "sha256": "4e5c2da3926211c32333980892eb465c5d381d9f710617dcbecc5937a3802bfe"
+    },
+    {
+      "path": "demo/index.html",
+      "sha256": "28cd4babe38c2f9359bfbf4410b3a13fe4616d6a55024d18c1823d75194aaf08"
+    },
+    {
+      "path": "demo/style.css",
+      "sha256": "be855acae48eb45b932d1e7bb83f91372888b891c9e374843cdc86c764c7ec3c"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "checkedBy": "coordinator",
+  "checkedAtUTC": "2026-12-02T19:09:24.929Z",
+  "originalQaInputsUnchanged": true,
+  "finalClaimsStructuralValidation": "passed",
+  "LIVE_SEM_01": "corrected with user provenance and preserved source text",
+  "manualResult": "author statement; environment match unchecked",
+  "exportTitleSourcesAndRelativePng": "passed",
+  "independentFinalRecheck": "not completed; subagent usage limit"
+}

@@ -1,0 +1,194 @@
+{
+  "actual": "Наблюдение проверяющего агента: количество 2, итог 2 500 ₽, цена за штуку 1 200 ₽ / штука.",
+  "aiMeta": {
+    "at": "2026-12-02T15:29:28.082Z",
+    "model": "gpt-6.1-terra",
+    "requestId": "req_529801ec083b4b7fa1544eaf25757c2d"
+  },
+  "aiSources": [
+    {
+      "id": "environment",
+      "kind": "collected",
+      "text": "{\"language\":\"ru-RU\",\"platform\":\"MacIntel\",\"time\":\"2026-12-02T15:22:58.717Z\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36\",\"viewport\":{\"height\":950,\"width\":1280}}"
+    },
+    {
+      "id": "url",
+      "kind": "collected",
+      "text": "URL: http://127.0.0.1:4318; путь, query и fragment не собирались."
+    },
+    {
+      "id": "event-90688105-e1bd-4f12-8bea-6b8eb4665da0",
+      "kind": "collected",
+      "text": "Шаг 1: клик по button, путь body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(2), координаты (276, 899), время 2026-12-02T15:22:58.815Z"
+    },
+    {
+      "id": "label-event-90688105-e1bd-4f12-8bea-6b8eb4665da0",
+      "kind": "user",
+      "text": "Пользовательская подпись к event-90688105-e1bd-4f12-8bea-6b8eb4665da0: Проверяющий агент нажал «+» рядом с количеством один раз."
+    },
+    {
+      "id": "description",
+      "kind": "user",
+      "text": "Учебный прогон, выполняемый проверяющим агентом. На странице Trace Shop после одного нажатия «+» количество изменилось с 1 на 2, а итоговая сумма выглядит неверной."
+    },
+    {
+      "id": "actual",
+      "kind": "user",
+      "text": "Наблюдение проверяющего агента: количество 2, итог 2 500 ₽, цена за штуку 1 200 ₽ / штука."
+    },
+    {
+      "id": "expected",
+      "kind": "unknown",
+      "text": "Ожидаемый результат: неизвестно; пользователь не сообщил."
+    },
+    {
+      "id": "answer-1535e9f4-9fa9-4d50-be62-ba4faeae517f",
+      "kind": "user",
+      "text": "Вопрос: Какой итог вы ожидали после изменения количества на 2?\nОтвет: Ожидаемый итог по сценарию учебного стенда — 2 400 ₽: два товара по 1 200 ₽. Ответ внесён проверяющим агентом на основании показанного сценария; причина дефекта и повторяемость пока неизвестны."
+    },
+    {
+      "id": "coverage",
+      "kind": "unknown",
+      "text": "Не собираются значения полей, текст страницы, сообщения/stack ошибок, iframe, shadow DOM, сеть. Смысл действия уточняется у пользователя. Автоматического подтверждения повторного воспроизведения нет."
+    }
+  ],
+  "answers": [
+    {
+      "id": "answer-1535e9f4-9fa9-4d50-be62-ba4faeae517f",
+      "question": "Какой итог вы ожидали после изменения количества на 2?",
+      "text": "Ожидаемый итог по сценарию учебного стенда — 2 400 ₽: два товара по 1 200 ₽. Ответ внесён проверяющим агентом на основании показанного сценария; причина дефекта и повторяемость пока неизвестны."
+    }
+  ],
+  "claims": [
+    {
+      "section": "title",
+      "text": "Trace Shop: итог 2500 ₽ вместо 2400 ₽ при количестве 2",
+      "kind": "user",
+      "sourceIds": [
+        "edit-e6dd1cc8-44a8-4cae-8bef-fa9f03e309c2"
+      ]
+    },
+    {
+      "kind": "user",
+      "section": "summary",
+      "sourceIds": [
+        "description"
+      ],
+      "text": "В учебном прогоне проверяющий агент сообщил, что после одного нажатия «+» количество изменилось с 1 на 2, а итоговая сумма выглядит неверной."
+    },
+    {
+      "kind": "user",
+      "section": "steps",
+      "sourceIds": [
+        "description",
+        "label-event-90688105-e1bd-4f12-8bea-6b8eb4665da0",
+        "event-90688105-e1bd-4f12-8bea-6b8eb4665da0"
+      ],
+      "text": "На странице Trace Shop один раз нажать «+» рядом с количеством. Записан клик по кнопке с координатами (276, 899)."
+    },
+    {
+      "kind": "user",
+      "section": "actual",
+      "sourceIds": [
+        "actual"
+      ],
+      "text": "По сообщению проверяющего агента, количество стало 2, итог составил 2 500 ₽ при цене 1 200 ₽ за штуку."
+    },
+    {
+      "kind": "user",
+      "section": "expected",
+      "sourceIds": [
+        "answer-1535e9f4-9fa9-4d50-be62-ba4faeae517f"
+      ],
+      "text": "По сценарию учебного стенда ожидаемый итог — 2 400 ₽ за два товара по 1 200 ₽."
+    },
+    {
+      "kind": "user",
+      "section": "environment",
+      "sourceIds": [
+        "edit-94850631-a062-4def-8b2e-caa22f404f10"
+      ],
+      "text": "URL: http://127.0.0.1:4318; путь, query и fragment не собирались. Язык ru-RU, платформа MacIntel, HeadlessChrome 151.0.0.0, размер области страницы (viewport) 1280 × 950. Время наблюдения: 2026-12-02T15:22:58.717Z."
+    },
+    {
+      "kind": "unknown",
+      "section": "errors",
+      "sourceIds": [],
+      "text": "Сведения об ошибках неизвестны."
+    },
+    {
+      "kind": "unknown",
+      "section": "unknown",
+      "sourceIds": [],
+      "text": "Причина дефекта и повторяемость неизвестны."
+    }
+  ],
+  "createdAt": "2026-12-02T15:22:58.719Z",
+  "description": "Учебный прогон, выполняемый проверяющим агентом. На странице Trace Shop после одного нажатия «+» количество изменилось с 1 на 2, а итоговая сумма выглядит неверной.",
+  "edits": [
+    {
+      "at": "2026-12-02T15:32:42.647Z",
+      "id": "edit-e6dd1cc8-44a8-4cae-8bef-fa9f03e309c2",
+      "kind": "user",
+      "text": "Trace Shop: итог 2500 ₽ вместо 2400 ₽ при количестве 2"
+    },
+    {
+      "at": "2026-12-02T15:32:42.655Z",
+      "id": "edit-94850631-a062-4def-8b2e-caa22f404f10",
+      "kind": "user",
+      "text": "URL: http://127.0.0.1:4318; путь, query и fragment не собирались. Язык ru-RU, платформа MacIntel, HeadlessChrome 151.0.0.0, размер области страницы (viewport) 1280 × 950. Время наблюдения: 2026-12-02T15:22:58.717Z."
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-02T15:22:58.815Z",
+      "id": "event-90688105-e1bd-4f12-8bea-6b8eb4665da0",
+      "path": "body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(2)",
+      "tag": "button",
+      "type": "click",
+      "x": 276,
+      "y": 899
+    }
+  ],
+  "expected": "",
+  "id": "ef74ecc9-b3d5-4d03-862c-0a0cb3fc87e7",
+  "labels": {
+    "event-90688105-e1bd-4f12-8bea-6b8eb4665da0": "Проверяющий агент нажал «+» рядом с количеством один раз."
+  },
+  "manual": {
+    "checkedAt": "2026-12-02T15:32:42.720Z",
+    "comment": "Со слов автора в чате: «Проверил: количество 2, сумма 2500 ₽ вместо 2400 ₽». Он открыл учебный сайт, обновил страницу и нажал «+» один раз. Совпадение его окружения с тестовым браузером отдельно не подтверждено. Дата отметки — время фиксации сообщения.",
+    "compared": true,
+    "opened": false,
+    "repeated": true,
+    "status": "reproduced"
+  },
+  "session": {
+    "environment": {
+      "language": "ru-RU",
+      "platform": "MacIntel",
+      "time": "2026-12-02T15:22:58.717Z",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "viewport": {
+        "height": 950,
+        "width": 1280
+      }
+    },
+    "origin": "http://127.0.0.1:4318",
+    "startedAt": "2026-12-02T15:22:58.719Z",
+    "stopReason": "Остановлено пользователем",
+    "stoppedAt": "2026-12-02T15:22:59.019Z",
+    "tabId": 1439881256
+  },
+  "title": "Trace Shop: итог 2500 ₽ вместо 2400 ₽ при количестве 2",
+  "titleEvidence": {
+    "kind": "user",
+    "manual": true,
+    "sourceIds": [
+      "edit-e6dd1cc8-44a8-4cae-8bef-fa9f03e309c2"
+    ]
+  },
+  "updatedAt": "2026-12-02T15:33:52.975Z",
+  "screenshotPresent": true,
+  "screenshotSha256": "3ae82dc2a9150ec0dcbd8490fa69a6568973a858aedc34aaac06063c106caf71"
+}

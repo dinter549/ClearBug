@@ -1,0 +1,22 @@
+{
+  "receivedAtUTC": "2026-12-02T15:26:37.213Z",
+  "httpStatus": 200,
+  "body": {
+    "result": {
+      "questions": [
+        {
+          "id": "q1",
+          "text": "Какой итог вы ожидали после изменения количества на 2?"
+        }
+      ],
+      "claims": []
+    },
+    "usage": {
+      "input_tokens": 1163,
+      "output_tokens": 38,
+      "total_tokens": 1201
+    },
+    "model": "gpt-6.1-terra",
+    "requestId": "req_e5b970274b4f470e91af934d802aceb5"
+  }
+}

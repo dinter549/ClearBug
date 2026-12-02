@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-02T10:49:34.745Z",
+  "startedAtUTC": "2026-12-02T10:49:22.276Z",
+  "node": "v26.14.0",
+  "sourceVersions": [
+    {
+      "path": "extension/background.mjs",
+      "sha256": "8ec7065ea60d77cebb66d532c27f343f93d12cb2919a504da5eced8023f59311"
+    },
+    {
+      "path": "extension/collector.js",
+      "sha256": "a08bd6671f6d78b737b76eb0c05d5179a169d3e81df14cc0ee76a8ad776c6e6f"
+    },
+    {
+      "path": "extension/editor.html",
+      "sha256": "3ed36f03f63732b405d9f852f05b2027203d101df00b96c60da2d7c9ce1c0d3a"
+    },
+    {
+      "path": "extension/editor.mjs",
+      "sha256": "280e546b637a304beb5f8334a3e46cc652952252a156ba8dbc4fb99b8fa148f9"
+    },
+    {
+      "path": "extension/manifest.json",
+      "sha256": "a224f486372e97b00a73920e75133ac3422148273b5cd10e5e97cf12a5b910c6"
+    },
+    {
+      "path": "extension/model.mjs",
+      "sha256": "b2ec38ebaf26459c2ded28cf33a914188d5dd1f815b190f4bf308554312e243b"
+    },
+    {
+      "path": "extension/page-errors.js",
+      "sha256": "e3c48f51e898aac7c316fd2f92ad98d5a83ca89c9a6ab5248acdcab993efb478"
+    },
+    {
+      "path": "extension/popup.html",
+      "sha256": "85bbc499511b0eeef9bc597e7e05b8d213fd2808e490f4b2b968d3b2af892a97"
+    },
+    {
+      "path": "extension/popup.js",
+      "sha256": "526544d2e615f398c1c8c5327c42eb62338849cdd39bbbef41ab9901d1479d7a"
+    },
+    {
+      "path": "extension/styles.css",
+      "sha256": "25b00c0c56fd64343db6d47aa86ef8688dace5386f1dcb86c7bba7f8fb8af44d"
+    },
+    {
+      "path": "server/app.mjs",
+      "sha256": "a0186fa1b671a3d0ae0d86f3d3e15596bc0310f201c0eb35db3c8e4f22a3fb7f"
+    },
+    {
+      "path": "server/config.mjs",
+      "sha256": "52398e884158aa47afbabab2f33e4b975fb1eacc50b3a264babdd114416766c5"
+    },
+    {
+      "path": "server/index.mjs",
+      "sha256": "7d1ac3751aef97557e01fef8e66ad07be9067c32af8967c838a95578687cc497"
+    },
+    {
+      "path": "server/protocol.mjs",
+      "sha256": "329e2650c93270c4c6fdffc2c797e47a6f14c00dff2dec500a485309346ef8c0"
+    },
+    {
+      "path": "demo/demo.js",
+      "sha256": "4e5c2da3926211c32333980892eb465c5d381d9f710617dcbecc5937a3802bfe"
+    },
+    {
+      "path": "demo/index.html",
+      "sha256": "28cd4babe38c2f9359bfbf4410b3a13fe4616d6a55024d18c1823d75194aaf08"
+    },
+    {
+      "path": "demo/style.css",
+      "sha256": "be855acae48eb45b932d1e7bb83f91372888b891c9e374843cdc86c764c7ec3c"
+    },
+    {
+      "path": "tests/extension-model.test.mjs",
+      "sha256": "697b52b888464b07bb964fd560bf2a3f589aa0f42871608c67c4c07cbbdd87c9"
+    },
+    {
+      "path": "tests/qa-state.test.mjs",
+      "sha256": "383e2afe7db6cc2f65660ee70b755b6e3eb128a283c01309cab49d5e5eb33b39"
+    },
+    {
+      "path": "tests/server.test.mjs",
+      "sha256": "2311c7445262f5078097b775f3f467871984bb467a5315e9ac5486b021e53d90"
+    },
+    {
+      "path": "tests/title-regression.test.mjs",
+      "sha256": "e22b6cb9f2b36babe95a6e38b5483475c9cfadc85ac6a861fb343d0e8f9b4ab2"
+    },
+    {
+      "path": "scripts/browser-check.mjs",
+      "sha256": "8f5690defea861e1f9b7c2a008879464699fb94e59faa37a8d11f29b0def1825"
+    },
+    {
+      "path": "scripts/capture-evidence.mjs",
+      "sha256": "53751793cdd49ff826145f973e5fe4e074c45ab738fab6c16c1bdb228bff1f45"
+    },
+    {
+      "path": "scripts/mcp-evidence.mjs",
+      "sha256": "405028a7fc4e14ee47bd3320ea4e7780217c2fa1d70804fc89b8831fa046602f"
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "mode": "Real Chrome for Testing; runtime messages from extension page; no real OpenAI calls",
+  "results": [
+    {
+      "id": "B-01",
+      "description": "Учебный сайт воспроизводит оба намеренных дефекта",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-02",
+      "description": "Сбор выключен до старта; значения полей не собираются",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-03",
+      "description": "Другая вкладка исключена; остановка прекращает события",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-04",
+      "description": "Снимок скрывает поля, исходные стили восстановлены",
+      "status": "passed",
+      "detail": "PNG сохранён для отдельного визуального просмотра; проверка изображения не заменена проверкой base64."
+    },
+    {
+      "id": "B-05",
+      "description": "Перезагрузка останавливает сессию",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-06",
+      "description": "Редактор открывает сохранённый отчёт и экспортирует Markdown",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-07",
+      "description": "Полный перезапуск браузера сохраняет отчёт и снимок; сбор выключен",
+      "status": "passed",
+      "detail": "Browser context closed completely and relaunched with same isolated user-data directory."
+    },
+    {
+      "id": "B-08",
+      "description": "Предпросмотр не вызывает OpenAI; отправка без ключа возвращает понятный отказ",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-09",
+      "description": "UI: пустое описание, preview, согласие, отмена и изменение исходных данных",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-10",
+      "description": "UI с явной заглушкой: вопросы, ответ «не знаю», отчёт и защита правки во время запроса",
+      "status": "passed",
+      "detail": "Внешняя функция fetch заменена тестовой фикстурой; это не результат реального ИИ. Проверено 3 явных подтверждения."
+    },
+    {
+      "id": "B-11",
+      "description": "Сохранение не обновляет дату ручной отметки",
+      "status": "passed",
+      "detail": "Статус задан автоматикой только для проверки метаданных, не утверждение о ручной проверке человеком."
+    },
+    {
+      "id": "B-12",
+      "description": "Неподдерживаемая страница не включает сбор",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-13",
+      "description": "Заголовок: правка черновика, верхнее поле, список, повторный ИИ и реальный экспорт согласованы",
+      "status": "passed",
+      "detail": "Реальные правки UI, export/download, перезагрузка редактора и полный перезапуск браузера. Повторный ИИ — явная фикстура."
+    },
+    {
+      "id": "B-14",
+      "description": "Заголовок: новый ответ ИИ заменяет только незаданный заголовок",
+      "status": "passed",
+      "detail": null
+    }
+  ]
+}

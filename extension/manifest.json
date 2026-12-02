@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "ClearBug — Trace",
+  "version": "0.1.0",
+  "description": "Свидетельства ошибки, уточнения ИИ и проверяемый баг-репорт.",
+  "minimum_chrome_version": "120",
+  "permissions": ["activeTab", "scripting", "storage", "downloads"],
+  "host_permissions": ["http://127.0.0.1:4318/*"],
+  "background": {"service_worker": "background.mjs", "type": "module"},
+  "action": {"default_title": "ClearBug", "default_popup": "popup.html"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:4318"}
+}

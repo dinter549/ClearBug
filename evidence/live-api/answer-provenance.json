@@ -1,0 +1,7 @@
+{
+  "question": "Какой итог вы ожидали после изменения количества на 2?",
+  "answer": "Ожидаемый итог по сценарию учебного стенда — 2 400 ₽: два товара по 1 200 ₽. Ответ внесён проверяющим агентом на основании показанного сценария; причина дефекта и повторяемость пока неизвестны.",
+  "enteredBy": "checking agent",
+  "source": "demo/index.html; documented expected result displayed by the teaching site",
+  "humanReproduction": "not checked"
+}

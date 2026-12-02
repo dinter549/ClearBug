@@ -1,0 +1,38 @@
+Публикационная выдержка исторического журнала. Устаревшие сценарии исключены; итоговые числа относятся к исходному прогону. Текущие результаты: api-simplification-tests.txt и browser-current/results.json.
+
+✔ safe URL never retains credentials, path, query or fragment (0.327417ms)
+✔ source packet excludes screenshot and manual reproduction and distinguishes user label (0.22325ms)
+✔ model citations cannot invent evidence or promote user answers to collected facts (0.194167ms)
+✔ editing a generated claim creates user evidence without changing captured event (2.290834ms)
+✔ Markdown is standalone, preserves unknowns and sources, and cannot execute user HTML (0.59475ms)
+✔ adding new user answers does not silently change reproduction status (0.073708ms)
+✔ QA: ordinary report save preserves the actual manual verification timestamp (1.277334ms)
+✔ QA: a changed manual result records a new time, then not_checked clears it (0.194542ms)
+✔ QA: ordinary extension commands are rejected from a content-script sender (0.429458ms)
+✔ QA: pruning edit history retains the referenced manual title and exports its provenance (2.120375ms)
+✔ preview never calls OpenAI; exact confirmed payload is sent once as text (27.425584ms)
+✔ confirmation cannot replace the preview with new text; expiry requires a new preview (3.738167ms)
+✔ concurrent double-click consumes one preview before awaiting network (30.501792ms)
+✔ foreign/null/missing Origins cannot send; preflight only allows the configured extension (4.567791ms)
+✔ Host validation rejects rebinding even with an allowed Origin (2.581541ms)
+✔ health reveals configuration status but neither key nor request text (2.619708ms)
+✔ missing local key blocks send before spending; preview still works (2.68125ms)
+✔ input rejects images, unknown properties, duplicate IDs and missing meaningful user text (5.054334ms)
+✔ oversize chunked request is rejected without using its payload (2.15575ms)
+✔ output refuses fabricated citations and false collected/user provenance (0.317458ms)
+✔ malformed/refused/incomplete model responses never become an accepted report (30.731209ms)
+✔ upstream error bodies and connection errors cannot expose keys; no auto retry or refund (15.350875ms)
+✔ demo is served, but dotfiles, traversal and symlinks cannot reveal local .env (3.79475ms)
+✔ title: AI draft, claim edit and top-field edit agree with Markdown and keep sources (3.478875ms)
+✔ title: manual override survives regeneration, source changes and reopening serialized data (0.305583ms)
+✔ title: generated titles may change until user edits; stale source drafts are cleared (0.127541ms)
+✔ title: legacy claim-only edit is recovered; conflicting explicit title is retained with archive (0.551875ms)
+✔ title: matching legacy header and AI title still preserve the manually entered header (0.1455ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 207.321166

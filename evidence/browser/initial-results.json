@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01T22:19:36.120Z",
+  "browser": "151.0.7922.34",
+  "mode": "Real Chrome for Testing; runtime messages from extension page; no real OpenAI calls",
+  "results": [
+    {
+      "id": "B-01",
+      "description": "Учебный сайт воспроизводит оба намеренных дефекта",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-02",
+      "description": "Сбор выключен до старта; значения полей не собираются",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-03",
+      "description": "Другая вкладка исключена; остановка прекращает события",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-04",
+      "description": "Снимок скрывает поля, исходные стили восстановлены",
+      "status": "failed",
+      "error": "page.evaluate: Error: Either the '<all_urls>' or 'activeTab' permission is required.\n    at eval (eval at evaluate (:311:30), <anonymous>:1:96)\n    at async <anonymous>:337:30"
+    }
+  ]
+}

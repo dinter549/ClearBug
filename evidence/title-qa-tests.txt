@@ -1,0 +1,23 @@
+✔ safe URL never retains credentials, path, query or fragment (0.404917ms)
+✔ source packet excludes screenshot and manual reproduction and distinguishes user label (0.22275ms)
+✔ model citations cannot invent evidence or promote user answers to collected facts (0.182542ms)
+✔ editing a generated claim creates user evidence without changing captured event (2.225542ms)
+✔ Markdown is standalone, preserves unknowns and sources, and cannot execute user HTML (0.465792ms)
+✔ adding new user answers does not silently change reproduction status (0.058625ms)
+✔ QA: ordinary report save preserves the actual manual verification timestamp (1.32625ms)
+✔ QA: a changed manual result records a new time, then not_checked clears it (0.235959ms)
+✔ QA: ordinary extension commands are rejected from a content-script sender (0.437583ms)
+✔ QA: pruning edit history retains the referenced manual title and exports its provenance (2.132625ms)
+✔ title: AI draft, claim edit and top-field edit agree with Markdown and keep sources (3.330125ms)
+✔ title: manual override survives regeneration, source changes and reopening serialized data (0.299417ms)
+✔ title: generated titles may change until user edits; stale source drafts are cleared (0.130375ms)
+✔ title: legacy claim-only edit is recovered; conflicting explicit title is retained with archive (0.514792ms)
+✔ title: matching legacy header and AI title still preserve the manually entered header (0.127667ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.517708

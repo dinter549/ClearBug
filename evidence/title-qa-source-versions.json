@@ -1,0 +1,31 @@
+{
+  "checkedAtUTC": "2026-12-02T10:48:54.403Z",
+  "role": "/root/title_qa",
+  "scope": "Independent code review and 15 targeted Node tests; not browser or real OpenAI",
+  "files": [
+    {
+      "path": "extension/model.mjs",
+      "sha256": "b2ec38ebaf26459c2ded28cf33a914188d5dd1f815b190f4bf308554312e243b"
+    },
+    {
+      "path": "extension/editor.mjs",
+      "sha256": "280e546b637a304beb5f8334a3e46cc652952252a156ba8dbc4fb99b8fa148f9"
+    },
+    {
+      "path": "extension/background.mjs",
+      "sha256": "8ec7065ea60d77cebb66d532c27f343f93d12cb2919a504da5eced8023f59311"
+    },
+    {
+      "path": "tests/title-regression.test.mjs",
+      "sha256": "e22b6cb9f2b36babe95a6e38b5483475c9cfadc85ac6a861fb343d0e8f9b4ab2"
+    },
+    {
+      "path": "tests/extension-model.test.mjs",
+      "sha256": "697b52b888464b07bb964fd560bf2a3f589aa0f42871608c67c4c07cbbdd87c9"
+    },
+    {
+      "path": "tests/qa-state.test.mjs",
+      "sha256": "383e2afe7db6cc2f65660ee70b755b6e3eb128a283c01309cab49d5e5eb33b39"
+    }
+  ]
+}

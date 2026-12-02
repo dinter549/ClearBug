@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-01T22:24:13.274Z",
+  "browser": "151.0.7922.34",
+  "mode": "Real Chrome for Testing; runtime messages from extension page; no real OpenAI calls",
+  "results": [
+    {
+      "id": "B-01",
+      "description": "Учебный сайт воспроизводит оба намеренных дефекта",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-02",
+      "description": "Сбор выключен до старта; значения полей не собираются",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-03",
+      "description": "Другая вкладка исключена; остановка прекращает события",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-04",
+      "description": "Снимок скрывает поля, исходные стили восстановлены",
+      "status": "passed",
+      "detail": "PNG сохранён для отдельного визуального просмотра; проверка изображения не заменена проверкой base64."
+    },
+    {
+      "id": "B-05",
+      "description": "Перезагрузка останавливает сессию",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-06",
+      "description": "Редактор открывает сохранённый отчёт и экспортирует Markdown",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-07",
+      "description": "Полный перезапуск браузера сохраняет отчёт и снимок; сбор выключен",
+      "status": "passed",
+      "detail": "Browser context closed completely and relaunched with same isolated user-data directory."
+    },
+    {
+      "id": "B-08",
+      "description": "Предпросмотр не вызывает OpenAI; отправка без ключа возвращает понятный отказ",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-09",
+      "description": "UI: пустое описание, preview, согласие, отмена и изменение исходных данных",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-10",
+      "description": "UI с явной заглушкой: вопросы, ответ «не знаю», отчёт и защита правки во время запроса",
+      "status": "passed",
+      "detail": "Внешняя функция fetch заменена тестовой фикстурой; это не результат реального ИИ. Проверено 3 явных подтверждения."
+    },
+    {
+      "id": "B-11",
+      "description": "Сохранение не обновляет дату ручной отметки",
+      "status": "passed",
+      "detail": "Статус задан автоматикой только для проверки метаданных, не утверждение о ручной проверке человеком."
+    },
+    {
+      "id": "B-12",
+      "description": "Неподдерживаемая страница не включает сбор",
+      "status": "passed",
+      "detail": null
+    }
+  ]
+}

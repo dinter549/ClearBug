@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "version": "0.1.0",
+  "model": "gpt-6.1-terra",
+  "keyConfigured": true,
+  "extensionConfigured": true,
+  "originMatches": false,
+  "previewTtlSeconds": 180,
+  "maxOutputTokens": 2000
+}

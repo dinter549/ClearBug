@@ -1,0 +1,14 @@
+✔ safe URL never retains credentials, path, query or fragment (0.303042ms)
+✔ source packet excludes screenshot and manual reproduction and distinguishes user label (0.190666ms)
+✔ model citations cannot invent evidence or promote user answers to collected facts (0.219959ms)
+✔ editing a generated claim creates user evidence without changing captured event (2.115875ms)
+✔ Markdown is standalone, preserves unknowns and sources, and cannot execute user HTML (0.276833ms)
+✔ adding new user answers does not silently change reproduction status (0.065375ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.677291

@@ -1,0 +1,19 @@
+{
+  "atUTC": "2026-12-02T15:33:53.663Z",
+  "browser": "151.0.7922.34",
+  "node": "v26.14.0",
+  "reportId": "ef74ecc9-b3d5-4d03-862c-0a0cb3fc87e7",
+  "titleAgreement": "passed",
+  "environmentCorrection": "passed with user source",
+  "markdownDownload": "passed: actual downloaded bytes match production export",
+  "pngDownload": "passed: actual downloaded bytes match locally stored screenshot",
+  "downloadNames": [
+    "52e1787e-c438-4bc0-b130-d4df1a64529a.md",
+    "download.png"
+  ],
+  "fullBrowserRestart": "passed: complete saved report and screenshot unchanged; collection inactive",
+  "manualResult": "author reported reproduction; environment match not confirmed",
+  "additionalApiRequests": 0,
+  "markdownSha256": "d7f76c082bafe338ad96c10766e4cccb68cedf9f6f71bf2b3dcddfbc32708c38",
+  "pngSha256": "3ae82dc2a9150ec0dcbd8490fa69a6568973a858aedc34aaac06063c106caf71"
+}

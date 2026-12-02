@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.local/
+node_modules/
+.DS_Store
+.idea/
+coverage/
+*.log
+
+# Курсовой отчёт передаётся отдельно
+/report/
+*.docx
+*.pdf
+/scripts/build-report.py
+/evidence/report-*
+/evidence/sources/

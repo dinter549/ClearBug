@@ -1,0 +1,5 @@
+Error: listen EADDRINUSE: address already in use 127.0.0.1:4318
+    at Server.setupListenHandle [as _listen2] (node:net:2391:16)
+    at listenInCluster (node:net:2500:12)
+    at node:net:2729:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)

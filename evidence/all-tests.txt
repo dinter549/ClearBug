@@ -1,0 +1,32 @@
+Публикационная выдержка исторического журнала. Устаревшие сценарии исключены; итоговые числа относятся к исходному прогону. Текущие результаты: api-simplification-tests.txt и browser-current/results.json.
+
+✔ safe URL never retains credentials, path, query or fragment (0.350208ms)
+✔ source packet excludes screenshot and manual reproduction and distinguishes user label (0.217834ms)
+✔ model citations cannot invent evidence or promote user answers to collected facts (0.332417ms)
+✔ editing a generated claim creates user evidence without changing captured event (2.410583ms)
+✔ Markdown is standalone, preserves unknowns and sources, and cannot execute user HTML (0.3455ms)
+✔ adding new user answers does not silently change reproduction status (0.06425ms)
+✔ QA: ordinary report save preserves the actual manual verification timestamp (1.732541ms)
+✔ QA: a changed manual result records a new time, then not_checked clears it (0.234958ms)
+✔ QA: ordinary extension commands are rejected from a content-script sender (0.128542ms)
+✔ preview never calls OpenAI; exact confirmed payload is sent once as text (28.81525ms)
+✔ confirmation cannot replace the preview with new text; expiry requires a new preview (5.291042ms)
+✔ concurrent double-click consumes one preview before awaiting network (31.477375ms)
+✔ foreign/null/missing Origins cannot send; preflight only allows the configured extension (3.990708ms)
+✔ Host validation rejects rebinding even with an allowed Origin (2.68025ms)
+✔ health reveals configuration status but neither key nor request text (2.620875ms)
+✔ missing local key blocks send before spending; preview still works (2.114375ms)
+✔ input rejects images, unknown properties, duplicate IDs and missing meaningful user text (5.366875ms)
+✔ oversize chunked request is rejected without using its payload (1.628125ms)
+✔ output refuses fabricated citations and false collected/user provenance (0.328834ms)
+✔ malformed/refused/incomplete model responses never become an accepted report (31.345667ms)
+✔ upstream error bodies and connection errors cannot expose keys; no auto retry or refund (15.161708ms)
+✔ demo is served, but dotfiles, traversal and symlinks cannot reveal local .env (3.512667ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 210.68375

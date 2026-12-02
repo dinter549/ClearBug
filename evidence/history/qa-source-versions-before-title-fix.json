@@ -1,0 +1,29 @@
+{
+  "checkedAtUTC": "2026-12-01T22:26:26.139Z",
+  "files": [
+    {
+      "path": "extension/editor.mjs",
+      "sha256": "0d10c2f91bb7d776299f14c858fd4e6b58bd0f0b4938e5d69d7dafa78d3b7c70"
+    },
+    {
+      "path": "extension/background.mjs",
+      "sha256": "79f2ffdede13df148a069fe57ef980cdc697adfc3a3ff00f31be4f20fce703d4"
+    },
+    {
+      "path": "extension/model.mjs",
+      "sha256": "31fd9aac24de0616738075c3d914b0b9c470873913ddd9b013766f8297bbb466"
+    },
+    {
+      "path": "server/app.mjs",
+      "sha256": "a0186fa1b671a3d0ae0d86f3d3e15596bc0310f201c0eb35db3c8e4f22a3fb7f"
+    },
+    {
+      "path": "server/protocol.mjs",
+      "sha256": "329e2650c93270c4c6fdffc2c797e47a6f14c00dff2dec500a485309346ef8c0"
+    },
+    {
+      "path": "tests/qa-state.test.mjs",
+      "sha256": "b807ec689e6ef4621a4694e98934973955f0bf6d86dcaf4f7e1f931feb868dab"
+    }
+  ]
+}

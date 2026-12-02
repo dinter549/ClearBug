@@ -1,0 +1,24 @@
+{
+  "checkedAtUTC": "2026-12-02T15:23:49.873Z",
+  "status": "awaiting user confirmation of exact first payload",
+  "keyConfigured": true,
+  "originMatches": true,
+  "model": "gpt-6.1-terra",
+  "checks": [
+    {
+      "id": "L-01",
+      "status": "passed",
+      "detail": "Real collection in isolated Chrome for Testing; one + click, quantity 2, total 2500 rubles."
+    },
+    {
+      "id": "L-02",
+      "status": "passed",
+      "detail": "Local screenshot saved and inspected; source labels explicitly name the checking agent; expected result left unknown."
+    },
+    {
+      "id": "L-03",
+      "status": "prepared_not_sent",
+      "detail": "Actual extension UI POST preview; consent unchecked and Send disabled. No /api/send attempted."
+    }
+  ]
+}

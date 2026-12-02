@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-02T15:33:52.960Z",
+  "performedBy": "checking agent through the real editor",
+  "title": {
+    "before": "Trace Shop: неверная итоговая сумма после увеличения количества",
+    "after": "Trace Shop: итог 2500 ₽ вместо 2400 ₽ при количестве 2",
+    "sourceIds": [
+      "edit-e6dd1cc8-44a8-4cae-8bef-fa9f03e309c2"
+    ]
+  },
+  "environment": {
+    "before": "URL: http://127.0.0.1:4318; путь, query и fragment не собирались. Язык ru-RU, платформа MacIntel, HeadlessChrome 151.0.0.0, размер окна 1280 × 950. Время наблюдения: 2026-12-02T15:22:58.717Z.",
+    "after": "URL: http://127.0.0.1:4318; путь, query и fragment не собирались. Язык ru-RU, платформа MacIntel, HeadlessChrome 151.0.0.0, размер области страницы (viewport) 1280 × 950. Время наблюдения: 2026-12-02T15:22:58.717Z.",
+    "sourceIds": [
+      "edit-94850631-a062-4def-8b2e-caa22f404f10"
+    ],
+    "reason": "LIVE-SEM-01: viewport is the page area, not the outer window"
+  },
+  "rawResponsePreserved": true
+}

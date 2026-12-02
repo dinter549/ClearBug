@@ -1,0 +1,277 @@
+✔ safe URL never retains credentials, path, query or fragment (0.333667ms)
+✔ source packet excludes screenshot and manual reproduction and distinguishes user label (0.212ms)
+✔ model citations cannot invent evidence or promote user answers to collected facts (0.192291ms)
+✔ editing a generated claim creates user evidence without changing captured event (2.240666ms)
+✔ Markdown is standalone, preserves unknowns and sources, and cannot execute user HTML (0.4955ms)
+✔ adding new user answers does not silently change reproduction status (0.099417ms)
+✔ QA: ordinary report save preserves the actual manual verification timestamp (1.128333ms)
+✔ QA: a changed manual result records a new time, then not_checked clears it (0.179042ms)
+✔ QA: ordinary extension commands are rejected from a content-script sender (0.5025ms)
+✔ QA: pruning edit history retains the referenced manual title and exports its provenance (2.086583ms)
+✖ preview never calls OpenAI; exact confirmed payload is sent once as text (3.767666ms)
+✖ confirmation cannot replace the preview with new text; expiry requires a new preview (0.967833ms)
+✖ concurrent double-click consumes one preview before awaiting network (0.532708ms)
+✖ foreign/null/missing Origins cannot send; preflight only allows the configured extension (0.553ms)
+✖ Host validation rejects rebinding even with an allowed Origin (0.525667ms)
+✖ health reveals configuration status but neither key nor request text (0.507125ms)
+✖ missing local key blocks external calls; preview still works (0.520042ms)
+✖ input rejects images, unknown properties, duplicate IDs and missing meaningful user text (0.490417ms)
+✖ oversize chunked request is rejected without using its payload (0.682458ms)
+✔ output refuses fabricated citations and false collected/user provenance (0.878459ms)
+✖ malformed/refused/incomplete model responses never become an accepted report (0.464292ms)
+✖ upstream error bodies and connection errors cannot expose keys; no automatic retry (0.525792ms)
+✖ successive confirmed requests work without creating local accounting files (0.478833ms)
+✖ legacy local accounting files cannot block or affect API requests (0.554667ms)
+✖ a real HTTP server restart accepts a newly confirmed request without local state (0.429792ms)
+✖ demo is served, but dotfiles, traversal and symlinks cannot reveal local .env (0.511208ms)
+✔ model configuration needs no price settings and retains per-request size limits (0.41675ms)
+✔ title: AI draft, claim edit and top-field edit agree with Markdown and keep sources (3.019709ms)
+✔ title: manual override survives regeneration, source changes and reopening serialized data (0.382542ms)
+✔ title: generated titles may change until user edits; stale source drafts are cleared (0.1395ms)
+✔ title: legacy claim-only edit is recovered; conflicting explicit title is retained with archive (0.461417ms)
+✔ title: matching legacy header and AI title still preserve the manually entered header (0.091792ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 17
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.620333
+
+✖ failing tests:
+
+test at tests/server.test.mjs:56:1
+✖ preview never calls OpenAI; exact confirmed payload is sent once as text (3.767666ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:89:1
+✖ confirmation cannot replace the preview with new text; expiry requires a new preview (0.967833ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:102:1
+✖ concurrent double-click consumes one preview before awaiting network (0.532708ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:111:1
+✖ foreign/null/missing Origins cannot send; preflight only allows the configured extension (0.553ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:127:1
+✖ Host validation rejects rebinding even with an allowed Origin (0.525667ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:136:1
+✖ health reveals configuration status but neither key nor request text (0.507125ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:149:1
+✖ missing local key blocks external calls; preview still works (0.520042ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:160:1
+✖ input rejects images, unknown properties, duplicate IDs and missing meaningful user text (0.490417ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:179:1
+✖ oversize chunked request is rejected without using its payload (0.682458ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:213:1
+✖ malformed/refused/incomplete model responses never become an accepted report (0.464292ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:229:1
+✖ upstream error bodies and connection errors cannot expose keys; no automatic retry (0.525792ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:249:1
+✖ successive confirmed requests work without creating local accounting files (0.478833ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:261:1
+✖ legacy local accounting files cannot block or affect API requests (0.554667ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:282:1
+✖ a real HTTP server restart accepts a newly confirmed request without local state (0.429792ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at tests/server.test.mjs:302:1
+✖ demo is served, but dotfiles, traversal and symlinks cannot reveal local .env (0.511208ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2369:21)
+      at listenInCluster (node:net:2500:12)
+      at node:net:2729:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+✔ safe URL never retains credentials, path, query or fragment (0.327833ms)
+✔ source packet excludes screenshot and manual reproduction and distinguishes user label (0.21425ms)
+✔ model citations cannot invent evidence or promote user answers to collected facts (0.1925ms)
+✔ editing a generated claim creates user evidence without changing captured event (2.059083ms)
+✔ Markdown is standalone, preserves unknowns and sources, and cannot execute user HTML (0.425375ms)
+✔ adding new user answers does not silently change reproduction status (0.060834ms)
+✔ QA: ordinary report save preserves the actual manual verification timestamp (1.044792ms)
+✔ QA: a changed manual result records a new time, then not_checked clears it (0.192459ms)
+✔ QA: ordinary extension commands are rejected from a content-script sender (0.47525ms)
+✔ QA: pruning edit history retains the referenced manual title and exports its provenance (2.09975ms)
+✔ preview never calls OpenAI; exact confirmed payload is sent once as text (22.567917ms)
+✔ confirmation cannot replace the preview with new text; expiry requires a new preview (3.88025ms)
+✔ concurrent double-click consumes one preview before awaiting network (24.540375ms)
+✔ foreign/null/missing Origins cannot send; preflight only allows the configured extension (4.341291ms)
+✔ Host validation rejects rebinding even with an allowed Origin (2.573333ms)
+✔ health reveals configuration status but neither key nor request text (2.421791ms)
+✔ missing local key blocks external calls; preview still works (2.555792ms)
+✔ input rejects images, unknown properties, duplicate IDs and missing meaningful user text (5.010875ms)
+✔ oversize chunked request is rejected without using its payload (2.0175ms)
+✔ output refuses fabricated citations and false collected/user provenance (0.331125ms)
+✔ malformed/refused/incomplete model responses never become an accepted report (9.006709ms)
+✔ upstream error bodies and connection errors cannot expose keys; no automatic retry (4.908958ms)
+✔ successive confirmed requests work without creating local accounting files (3.120667ms)
+✔ legacy local accounting files cannot block or affect API requests (3.024666ms)
+✔ a real HTTP server restart accepts a newly confirmed request without local state (2.859333ms)
+✔ demo is served, but dotfiles, traversal and symlinks cannot reveal local .env (3.161416ms)
+✔ model configuration needs no price settings and retains per-request size limits (0.172333ms)
+✔ title: AI draft, claim edit and top-field edit agree with Markdown and keep sources (3.393042ms)
+✔ title: manual override survives regeneration, source changes and reopening serialized data (0.302458ms)
+✔ title: generated titles may change until user edits; stale source drafts are cleared (0.126834ms)
+✔ title: legacy claim-only edit is recovered; conflicting explicit title is retained with archive (0.490833ms)
+✔ title: matching legacy header and AI title still preserve the manually entered header (0.1875ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.667792

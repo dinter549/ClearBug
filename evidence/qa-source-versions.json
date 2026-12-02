@@ -1,0 +1,119 @@
+{
+  "checkedAtUTC": "2026-12-02T20:28:33.724Z",
+  "checkedBy": "coordinator; API regression reviewed separately in no-cost-qa.md",
+  "browserResults": "browser-current/results.json",
+  "files": [
+    {
+      "path": "extension/background.mjs",
+      "sha256": "8ec7065ea60d77cebb66d532c27f343f93d12cb2919a504da5eced8023f59311"
+    },
+    {
+      "path": "extension/collector.js",
+      "sha256": "a08bd6671f6d78b737b76eb0c05d5179a169d3e81df14cc0ee76a8ad776c6e6f"
+    },
+    {
+      "path": "extension/editor.html",
+      "sha256": "3ed36f03f63732b405d9f852f05b2027203d101df00b96c60da2d7c9ce1c0d3a"
+    },
+    {
+      "path": "extension/editor.mjs",
+      "sha256": "b2e4c680397f1078124281bb76f4f9bd97160fd3fdf3f45fec34ca0a0c554537"
+    },
+    {
+      "path": "extension/manifest.json",
+      "sha256": "a224f486372e97b00a73920e75133ac3422148273b5cd10e5e97cf12a5b910c6"
+    },
+    {
+      "path": "extension/model.mjs",
+      "sha256": "b2ec38ebaf26459c2ded28cf33a914188d5dd1f815b190f4bf308554312e243b"
+    },
+    {
+      "path": "extension/page-errors.js",
+      "sha256": "e3c48f51e898aac7c316fd2f92ad98d5a83ca89c9a6ab5248acdcab993efb478"
+    },
+    {
+      "path": "extension/popup.html",
+      "sha256": "85bbc499511b0eeef9bc597e7e05b8d213fd2808e490f4b2b968d3b2af892a97"
+    },
+    {
+      "path": "extension/popup.js",
+      "sha256": "526544d2e615f398c1c8c5327c42eb62338849cdd39bbbef41ab9901d1479d7a"
+    },
+    {
+      "path": "extension/styles.css",
+      "sha256": "25b00c0c56fd64343db6d47aa86ef8688dace5386f1dcb86c7bba7f8fb8af44d"
+    },
+    {
+      "path": "server/app.mjs",
+      "sha256": "c8b71ee66d472d9ed9aabd14e90be8d4e70d4a6b7749d1b5e70d79c5be6674f8"
+    },
+    {
+      "path": "server/config.mjs",
+      "sha256": "032c849fb3c6a6bd9a0884674ef409b5a25ee7f22fee57fb3857b0d660f08486"
+    },
+    {
+      "path": "server/index.mjs",
+      "sha256": "7d1ac3751aef97557e01fef8e66ad07be9067c32af8967c838a95578687cc497"
+    },
+    {
+      "path": "server/protocol.mjs",
+      "sha256": "e42af2bed797f3c8ee2bbb5a2e73b99ce39178679eccb2147fe8ffe49712c4ca"
+    },
+    {
+      "path": "demo/demo.js",
+      "sha256": "4e5c2da3926211c32333980892eb465c5d381d9f710617dcbecc5937a3802bfe"
+    },
+    {
+      "path": "demo/index.html",
+      "sha256": "28cd4babe38c2f9359bfbf4410b3a13fe4616d6a55024d18c1823d75194aaf08"
+    },
+    {
+      "path": "demo/style.css",
+      "sha256": "be855acae48eb45b932d1e7bb83f91372888b891c9e374843cdc86c764c7ec3c"
+    },
+    {
+      "path": "tests/extension-model.test.mjs",
+      "sha256": "697b52b888464b07bb964fd560bf2a3f589aa0f42871608c67c4c07cbbdd87c9"
+    },
+    {
+      "path": "tests/qa-state.test.mjs",
+      "sha256": "383e2afe7db6cc2f65660ee70b755b6e3eb128a283c01309cab49d5e5eb33b39"
+    },
+    {
+      "path": "tests/server.test.mjs",
+      "sha256": "a023640827282b5e86d5a1d914ce2c14eb51e896b1eafc41d7b97c2b99021a90"
+    },
+    {
+      "path": "tests/title-regression.test.mjs",
+      "sha256": "e22b6cb9f2b36babe95a6e38b5483475c9cfadc85ac6a861fb343d0e8f9b4ab2"
+    },
+    {
+      "path": "scripts/browser-check.mjs",
+      "sha256": "b951c9b0063367f9cff9967a2eb4cafdb2f8e537f4d203dfb64c7ddda74204c2"
+    },
+    {
+      "path": "scripts/capture-evidence.mjs",
+      "sha256": "53751793cdd49ff826145f973e5fe4e074c45ab738fab6c16c1bdb228bff1f45"
+    },
+    {
+      "path": "scripts/live-api-check.mjs",
+      "sha256": "51d664dbd01193fd84ad137b8e727f32aee7f2cbed56c69b649d4b6b046977a8"
+    },
+    {
+      "path": "scripts/live-api-finish.mjs",
+      "sha256": "1a40053cb4be3a6730e9179d7cab69db168829b9e85ed60c21e607dff67bdc31"
+    },
+    {
+      "path": "scripts/live-api-prepare-report.mjs",
+      "sha256": "41357ffa626305b734d020c453843eaa9255663b57fb551dd86ad381e9780b04"
+    },
+    {
+      "path": "scripts/live-api-send.mjs",
+      "sha256": "503f0092cc47fced7957910e63d367154f724994ffa7f4d345890fa2bbb15c00"
+    },
+    {
+      "path": "scripts/mcp-evidence.mjs",
+      "sha256": "405028a7fc4e14ee47bd3320ea4e7780217c2fa1d70804fc89b8831fa046602f"
+    }
+  ]
+}

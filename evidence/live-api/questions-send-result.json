@@ -1,0 +1,8 @@
+{
+  "atUTC": "2026-12-02T15:26:37.298Z",
+  "sends": 1,
+  "httpStatus": 200,
+  "uiMessage": "Ответьте на вопросы. Затем подготовьте новый запрос для отчёта.",
+  "payloadSha256": "fafeb7122da475f89d3c90bcabbaf8ab0aa4c89919c13cf5270cc1d0fc1b6b0d",
+  "manualStatus": "not_checked"
+}

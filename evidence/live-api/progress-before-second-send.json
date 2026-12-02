@@ -1,0 +1,23 @@
+{
+  "checkedAtUTC": "2026-12-02T15:28:25.630Z",
+  "status": "first real request passed; second payload awaiting separate user confirmation",
+  "firstRequest": {
+    "httpStatus": 200,
+    "model": "gpt-6.1-terra",
+    "requestId": "req_e5b970274b4f470e91af934d802aceb5",
+    "usage": {
+      "input_tokens": 1163,
+      "output_tokens": 38,
+      "total_tokens": 1201
+    },
+    "sends": 1,
+    "question": "Какой итог вы ожидали после изменения количества на 2?",
+    "assessment": "Asked about the missing expected result; no invented claims; UI saved the question"
+  },
+  "secondRequest": {
+    "status": "prepared_not_sent",
+    "changes": "mode questions -> report; one explicit answer based on the teaching-site expected result; all prior sources and API parameters unchanged"
+  },
+  "manualReproduction": "not checked by human",
+  "docx": "not updated until completed live scenario"
+}

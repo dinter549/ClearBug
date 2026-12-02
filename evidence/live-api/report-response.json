@@ -1,0 +1,81 @@
+{
+  "receivedAtUTC": "2026-12-02T15:29:28.087Z",
+  "httpStatus": 200,
+  "body": {
+    "result": {
+      "questions": [],
+      "claims": [
+        {
+          "section": "title",
+          "text": "Trace Shop: неверная итоговая сумма после увеличения количества",
+          "kind": "user",
+          "sourceIds": [
+            "description"
+          ]
+        },
+        {
+          "section": "summary",
+          "text": "В учебном прогоне проверяющий агент сообщил, что после одного нажатия «+» количество изменилось с 1 на 2, а итоговая сумма выглядит неверной.",
+          "kind": "user",
+          "sourceIds": [
+            "description"
+          ]
+        },
+        {
+          "section": "steps",
+          "text": "На странице Trace Shop один раз нажать «+» рядом с количеством. Записан клик по кнопке с координатами (276, 899).",
+          "kind": "user",
+          "sourceIds": [
+            "description",
+            "label-event-90688105-e1bd-4f12-8bea-6b8eb4665da0",
+            "event-90688105-e1bd-4f12-8bea-6b8eb4665da0"
+          ]
+        },
+        {
+          "section": "actual",
+          "text": "По сообщению проверяющего агента, количество стало 2, итог составил 2 500 ₽ при цене 1 200 ₽ за штуку.",
+          "kind": "user",
+          "sourceIds": [
+            "actual"
+          ]
+        },
+        {
+          "section": "expected",
+          "text": "По сценарию учебного стенда ожидаемый итог — 2 400 ₽ за два товара по 1 200 ₽.",
+          "kind": "user",
+          "sourceIds": [
+            "answer-1535e9f4-9fa9-4d50-be62-ba4faeae517f"
+          ]
+        },
+        {
+          "section": "environment",
+          "text": "URL: http://127.0.0.1:4318; путь, query и fragment не собирались. Язык ru-RU, платформа MacIntel, HeadlessChrome 151.0.0.0, размер окна 1280 × 950. Время наблюдения: 2026-12-02T15:22:58.717Z.",
+          "kind": "collected",
+          "sourceIds": [
+            "environment",
+            "url"
+          ]
+        },
+        {
+          "section": "errors",
+          "text": "Сведения об ошибках неизвестны.",
+          "kind": "unknown",
+          "sourceIds": []
+        },
+        {
+          "section": "unknown",
+          "text": "Причина дефекта и повторяемость неизвестны.",
+          "kind": "unknown",
+          "sourceIds": []
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 1272,
+      "output_tokens": 461,
+      "total_tokens": 1733
+    },
+    "model": "gpt-6.1-terra",
+    "requestId": "req_529801ec083b4b7fa1544eaf25757c2d"
+  }
+}

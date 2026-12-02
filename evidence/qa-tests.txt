@@ -1,0 +1,29 @@
+Публикационная выдержка исторического журнала. Устаревшие сценарии исключены; итоговые числа относятся к исходному прогону. Текущие результаты: api-simplification-tests.txt и browser-current/results.json.
+
+✔ safe URL never retains credentials, path, query or fragment (0.367875ms)
+✔ source packet excludes screenshot and manual reproduction and distinguishes user label (0.221583ms)
+✔ model citations cannot invent evidence or promote user answers to collected facts (0.211208ms)
+✔ editing a generated claim creates user evidence without changing captured event (2.737125ms)
+✔ Markdown is standalone, preserves unknowns and sources, and cannot execute user HTML (0.318375ms)
+✔ adding new user answers does not silently change reproduction status (0.058ms)
+✔ preview never calls OpenAI; exact confirmed payload is sent once as text (30.782166ms)
+✔ confirmation cannot replace the preview with new text; expiry requires a new preview (5.649375ms)
+✔ concurrent double-click consumes one preview before awaiting network (30.953625ms)
+✔ foreign/null/missing Origins cannot send; preflight only allows the configured extension (4.193125ms)
+✔ Host validation rejects rebinding even with an allowed Origin (2.435334ms)
+✔ health reveals configuration status but neither key nor request text (2.468625ms)
+✔ missing local key blocks send before spending; preview still works (2.004542ms)
+✔ input rejects images, unknown properties, duplicate IDs and missing meaningful user text (4.583459ms)
+✔ oversize chunked request is rejected without using its payload (1.617583ms)
+✔ output refuses fabricated citations and false collected/user provenance (0.294708ms)
+✔ malformed/refused/incomplete model responses never become an accepted report (28.86525ms)
+✔ upstream error bodies and connection errors cannot expose keys; no auto retry or refund (15.070416ms)
+✔ demo is served, but dotfiles, traversal and symlinks cannot reveal local .env (3.144ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.930708

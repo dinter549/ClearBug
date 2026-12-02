@@ -1,0 +1,27 @@
+{
+  "reviewedAtUTC": "2026-12-02T15:31:13.319Z",
+  "role": "/root/title_qa",
+  "scope": "Offline review of saved previews and responses only; no API call or browser",
+  "structuralChecks": "passed",
+  "knownClaims": 6,
+  "unknownClaims": 2,
+  "questions": 1,
+  "files": [
+    {
+      "path": "evidence/live-api/report-response.json",
+      "sha256": "8edebc8961e54023387b90bed5bae948dd0ba5bd7ce38aa1fae6f162497e760b"
+    },
+    {
+      "path": "evidence/live-api/report-preview.json",
+      "sha256": "2c8b25d4c598a897adb0c3277ed535edd9affafb09acd87946bc802f2a0ebabf"
+    },
+    {
+      "path": "evidence/live-api/questions-response.json",
+      "sha256": "707808fbe86d34bc89b79f0bd9cfc0b0c72d0ca1558f7b972cd3eff5068ac232"
+    },
+    {
+      "path": "evidence/live-api/questions-preview.json",
+      "sha256": "b8e4920555b8bb423833ff69a3ed0bee580db71e521b51fb53cb98695deaff3d"
+    }
+  ]
+}

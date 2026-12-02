@@ -1,0 +1,69 @@
+{
+  "actual": "Наблюдение проверяющего агента: количество 2, итог 2 500 ₽, цена за штуку 1 200 ₽ / штука.",
+  "aiMeta": {
+    "at": "2026-12-02T15:26:37.209Z",
+    "model": "gpt-6.1-terra",
+    "requestId": "req_e5b970274b4f470e91af934d802aceb5"
+  },
+  "aiSources": [],
+  "answers": [
+    {
+      "id": "answer-1535e9f4-9fa9-4d50-be62-ba4faeae517f",
+      "question": "Какой итог вы ожидали после изменения количества на 2?",
+      "text": ""
+    }
+  ],
+  "claims": [],
+  "createdAt": "2026-12-02T15:22:58.719Z",
+  "description": "Учебный прогон, выполняемый проверяющим агентом. На странице Trace Shop после одного нажатия «+» количество изменилось с 1 на 2, а итоговая сумма выглядит неверной.",
+  "edits": [],
+  "events": [
+    {
+      "at": "2026-12-02T15:22:58.815Z",
+      "id": "event-90688105-e1bd-4f12-8bea-6b8eb4665da0",
+      "path": "body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(2)",
+      "tag": "button",
+      "type": "click",
+      "x": 276,
+      "y": 899
+    }
+  ],
+  "expected": "",
+  "id": "ef74ecc9-b3d5-4d03-862c-0a0cb3fc87e7",
+  "labels": {
+    "event-90688105-e1bd-4f12-8bea-6b8eb4665da0": "Проверяющий агент нажал «+» рядом с количеством один раз."
+  },
+  "manual": {
+    "checkedAt": null,
+    "comment": "",
+    "compared": false,
+    "opened": false,
+    "repeated": false,
+    "status": "not_checked"
+  },
+  "session": {
+    "environment": {
+      "language": "ru-RU",
+      "platform": "MacIntel",
+      "time": "2026-12-02T15:22:58.717Z",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "viewport": {
+        "height": 950,
+        "width": 1280
+      }
+    },
+    "origin": "http://127.0.0.1:4318",
+    "startedAt": "2026-12-02T15:22:58.719Z",
+    "stopReason": "Остановлено пользователем",
+    "stoppedAt": "2026-12-02T15:22:59.019Z",
+    "tabId": 1439881256
+  },
+  "title": "Новый баг-репорт",
+  "titleEvidence": {
+    "kind": "unknown",
+    "manual": false,
+    "sourceIds": []
+  },
+  "updatedAt": "2026-12-02T15:26:37.212Z",
+  "screenshotPresent": true
+}
