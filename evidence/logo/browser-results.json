@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-18T21:11:18.743Z",
+  "startedAtUTC": "2026-12-18T21:10:59.939Z",
+  "node": "v26.14.0",
+  "sourceVersions": [
+    {
+      "path": "extension/background.mjs",
+      "sha256": "970de777b31e147b89b1ceb5e2b51e099908d667bc4d442889bbfd4d8361a0a9"
+    },
+    {
+      "path": "extension/collection.mjs",
+      "sha256": "345aef4299712101c631c606d045fd3a1e013280ac935e84852b676084a5251a"
+    },
+    {
+      "path": "extension/collector.js",
+      "sha256": "ac926802d91e9f352a970e7037c3da0a4e9791672c44d17f8e6f2075297fbe55"
+    },
+    {
+      "path": "extension/editor.html",
+      "sha256": "d1de3ec06db020a820e9f7315449add32ccc69697a9d42e47a14d8a5a3967739"
+    },
+    {
+      "path": "extension/editor.mjs",
+      "sha256": "26128e31316310553ce2b441d0de258df1795cec0933dcd3f5be52de2a4a4244"
+    },
+    {
+      "path": "extension/manifest.json",
+      "sha256": "dadad04f6b8941d5ff6e1bcca18857625426c95422d30614f2adab102a2caa41"
+    },
+    {
+      "path": "extension/model.mjs",
+      "sha256": "fae83f133f392551f43bdcc1f2c51ca74aebe1a810569882ff6740bfe872710e"
+    },
+    {
+      "path": "extension/page-errors.js",
+      "sha256": "7f2c6e844966fe40f0ecfd845965c5fe17fa3193255afec615ec6065f02f7b9c"
+    },
+    {
+      "path": "extension/popup.html",
+      "sha256": "bdf2f79f4cdece3ed9f678806d4448ecc9c1a9aae1f08f85d6fd0846dafa4b57"
+    },
+    {
+      "path": "extension/popup.js",
+      "sha256": "9d4bbc066f755ef440e03dd7e72d0454c24b1a861f8a01da5e208ece925e2110"
+    },
+    {
+      "path": "extension/styles.css",
+      "sha256": "ea32c0e20eecab5d9660c42effc0d9c598e6aa2aaa13f7ddbd9129567fea39ba"
+    },
+    {
+      "path": "server/app.mjs",
+      "sha256": "5a641244816d6d1cf8ad61f750912cab2ade99ce1b16fb71e0c4de5f4e72dc2c"
+    },
+    {
+      "path": "server/config.mjs",
+      "sha256": "032c849fb3c6a6bd9a0884674ef409b5a25ee7f22fee57fb3857b0d660f08486"
+    },
+    {
+      "path": "server/index.mjs",
+      "sha256": "7d1ac3751aef97557e01fef8e66ad07be9067c32af8967c838a95578687cc497"
+    },
+    {
+      "path": "server/protocol.mjs",
+      "sha256": "7eb989c454879d80b049495c671bb3e97e5150a2f58b88b205fbb79cef557538"
+    },
+    {
+      "path": "demo/demo.js",
+      "sha256": "4e5c2da3926211c32333980892eb465c5d381d9f710617dcbecc5937a3802bfe"
+    },
+    {
+      "path": "demo/index.html",
+      "sha256": "28cd4babe38c2f9359bfbf4410b3a13fe4616d6a55024d18c1823d75194aaf08"
+    },
+    {
+      "path": "demo/style.css",
+      "sha256": "be855acae48eb45b932d1e7bb83f91372888b891c9e374843cdc86c764c7ec3c"
+    },
+    {
+      "path": "tests/collection.test.mjs",
+      "sha256": "38d8a8b422422f9aac6fc0df5f85db4b41ada1e4e48bf9da4bb43537122cb190"
+    },
+    {
+      "path": "tests/draft-evidence.test.mjs",
+      "sha256": "50206ae5756622f315d7b8fdbf969250183aecb42f945013e9b4529691f221b9"
+    },
+    {
+      "path": "tests/extension-model.test.mjs",
+      "sha256": "697b52b888464b07bb964fd560bf2a3f589aa0f42871608c67c4c07cbbdd87c9"
+    },
+    {
+      "path": "tests/qa-state.test.mjs",
+      "sha256": "383e2afe7db6cc2f65660ee70b755b6e3eb128a283c01309cab49d5e5eb33b39"
+    },
+    {
+      "path": "tests/server.test.mjs",
+      "sha256": "a023640827282b5e86d5a1d914ce2c14eb51e896b1eafc41d7b97c2b99021a90"
+    },
+    {
+      "path": "tests/title-regression.test.mjs",
+      "sha256": "e22b6cb9f2b36babe95a6e38b5483475c9cfadc85ac6a861fb343d0e8f9b4ab2"
+    },
+    {
+      "path": "scripts/browser-check.mjs",
+      "sha256": "fed6af80c606a3c9a77c2873f548134a1fdb744b74d4e8d31cec4656e5333000"
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "mode": "Chrome for Testing, disposable profile. Playwright routes port 4318 to isolated loopback server. OpenAI stub only.",
+  "results": [
+    {
+      "id": "B-01",
+      "description": "Учебный сайт воспроизводит оба намеренных дефекта",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-02",
+      "description": "Сбор выключен до старта; значения полей не собираются",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-03",
+      "description": "Другая вкладка исключена; остановка прекращает события",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-04",
+      "description": "Снимок скрывает поля, исходные стили восстановлены",
+      "status": "passed",
+      "detail": "PNG сохранён для отдельного визуального просмотра; проверка изображения не заменена проверкой base64."
+    },
+    {
+      "id": "B-05",
+      "description": "Перезагрузка останавливает сессию",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-06",
+      "description": "Редактор открывает сохранённый отчёт и экспортирует Markdown",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-07",
+      "description": "Полный перезапуск браузера сохраняет отчёт и снимок; сбор выключен",
+      "status": "passed",
+      "detail": "Browser context closed completely and relaunched with same isolated user-data directory."
+    },
+    {
+      "id": "B-08",
+      "description": "Предпросмотр не вызывает OpenAI; отправка без ключа возвращает понятный отказ",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-09",
+      "description": "UI: пустое описание, preview, согласие, отмена и изменение исходных данных",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-10",
+      "description": "UI с явной заглушкой: вопросы, ответ «не знаю», отчёт и защита правки во время запроса",
+      "status": "passed",
+      "detail": "Внешняя функция fetch заменена тестовой фикстурой; это не результат реального ИИ. Проверено 3 явных подтверждения."
+    },
+    {
+      "id": "B-11",
+      "description": "Сохранение не обновляет дату ручной отметки",
+      "status": "passed",
+      "detail": "Статус задан автоматикой только для проверки метаданных, не утверждение о ручной проверке человеком."
+    },
+    {
+      "id": "B-12",
+      "description": "Неподдерживаемая страница не включает сбор",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-13",
+      "description": "Заголовок: правка черновика, верхнее поле, список, повторный ИИ и реальный экспорт согласованы",
+      "status": "passed",
+      "detail": "Реальные правки UI, export/download, перезагрузка редактора и полный перезапуск браузера. Повторный ИИ — явная фикстура."
+    },
+    {
+      "id": "B-14",
+      "description": "Заголовок: новый ответ ИИ заменяет только незаданный заголовок",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-15",
+      "description": "Базовый режим не содержит подписей, пути и текста ошибок. Дополнительные параметры выбираются в окне расширения",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-16",
+      "description": "После перезапуска включённые параметры действуют. Сбор защищён от смены настроек на ходу",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-17",
+      "description": "Редактор, предпросмотр и экспорт показывают один путь, подпись, ручное уточнение и текст ошибки",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-18",
+      "description": "Вложенная ссылка, aria-labelledby, неизвестная кнопка и Promise без чтения объектов",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-19",
+      "description": "Даже при включённых дополнениях поля, редактируемый текст, чувствительные подписи и ошибки отбрасываются",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-20",
+      "description": "Отключение кликов, ошибок и окружения. Ранее собранные факты не меняются",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-21",
+      "description": "Другая разметка и адрес вне стенда. Английские подписи и отказ от чувствительного пути",
+      "status": "passed",
+      "detail": "Синтетическая страница загружена через Playwright в отдельном origin. Реальный сторонний сайт не использовался."
+    },
+    {
+      "id": "B-22",
+      "description": "Экспорт ручного и старого черновика заполняет разделы шагов, окружения и ошибок",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "id": "B-23",
+      "description": "Тестовый ответ ИИ пропустил ошибки и отметил шаги и окружение неизвестными",
+      "status": "passed",
+      "detail": null
+    }
+  ]
+}

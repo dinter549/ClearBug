@@ -7,6 +7,22 @@
   "permissions": ["activeTab", "scripting", "storage", "downloads"],
   "host_permissions": ["http://127.0.0.1:4318/*"],
   "background": {"service_worker": "background.mjs", "type": "module"},
-  "action": {"default_title": "ClearBug", "default_popup": "popup.html"},
+  "icons": {
+    "16": "icons/clearbug-16.png",
+    "24": "icons/clearbug-24.png",
+    "32": "icons/clearbug-32.png",
+    "48": "icons/clearbug-48.png",
+    "128": "icons/clearbug-128.png"
+  },
+  "action": {
+    "default_title": "ClearBug",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/clearbug-16.png",
+      "24": "icons/clearbug-24.png",
+      "32": "icons/clearbug-32.png",
+      "48": "icons/clearbug-48.png"
+    }
+  },
   "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:4318"}
 }
