@@ -1,0 +1,40 @@
+✔ safe URL never retains credentials, path, query or fragment (0.36275ms)
+✔ source packet excludes screenshot and manual reproduction and distinguishes user label (0.235583ms)
+✔ model citations cannot invent evidence or promote user answers to collected facts (0.204292ms)
+✔ editing a generated claim creates user evidence without changing captured event (2.577375ms)
+✔ Markdown is standalone, preserves unknowns and sources, and cannot execute user HTML (0.451666ms)
+✔ adding new user answers does not silently change reproduction status (0.049542ms)
+✔ QA: ordinary report save preserves the actual manual verification timestamp (1.648041ms)
+✔ QA: a changed manual result records a new time, then not_checked clears it (0.261084ms)
+✔ QA: ordinary extension commands are rejected from a content-script sender (1.153917ms)
+✔ QA: pruning edit history retains the referenced manual title and exports its provenance (2.715375ms)
+✔ preview never calls OpenAI; exact confirmed payload is sent once as text (29.2615ms)
+✔ confirmation cannot replace the preview with new text; expiry requires a new preview (3.641333ms)
+✔ concurrent double-click consumes one preview before awaiting network (25.533ms)
+✔ foreign/null/missing Origins cannot send; preflight only allows the configured extension (4.30425ms)
+✔ Host validation rejects rebinding even with an allowed Origin (2.237041ms)
+✔ health reveals configuration status but neither key nor request text (2.317333ms)
+✔ missing local key blocks external calls; preview still works (2.570834ms)
+✔ input rejects images, unknown properties, duplicate IDs and missing meaningful user text (4.87975ms)
+✔ oversize chunked request is rejected without using its payload (2.038875ms)
+✔ output refuses fabricated citations and false collected/user provenance (0.307459ms)
+✔ malformed/refused/incomplete model responses never become an accepted report (7.591625ms)
+✔ upstream error bodies and connection errors cannot expose keys; no automatic retry (4.310042ms)
+✔ successive confirmed requests work without creating local accounting files (3.004167ms)
+✔ legacy local accounting files cannot block or affect API requests (2.841166ms)
+✔ a real HTTP server restart accepts a newly confirmed request without local state (2.7395ms)
+✔ demo is served, but dotfiles, traversal and symlinks cannot reveal local .env (3.051208ms)
+✔ model configuration needs no price settings and retains per-request size limits (0.14125ms)
+✔ title: AI draft, claim edit and top-field edit agree with Markdown and keep sources (5.27125ms)
+✔ title: manual override survives regeneration, source changes and reopening serialized data (0.357083ms)
+✔ title: generated titles may change until user edits; stale source drafts are cleared (0.127958ms)
+✔ title: legacy claim-only edit is recovered; conflicting explicit title is retained with archive (0.625667ms)
+✔ title: matching legacy header and AI title still preserve the manually entered header (0.091875ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.31575

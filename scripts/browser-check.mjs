@@ -13,16 +13,29 @@ let playwright;
 try{playwright=require(process.env.CLEARBUG_PLAYWRIGHT_PATH||'playwright');}catch{playwright=require('/Users/vladislavsotiev/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');}
 const {chromium}=playwright;
 const root=path.resolve(import.meta.dirname,'..');
-const out=path.join(root,'evidence/browser-current');await mkdir(out,{recursive:true});
+const out=path.join(root,'evidence/draft-fix/browser');await mkdir(out,{recursive:true});
 const startedAtUTC=new Date().toISOString();
 async function sourceVersions(){const files=[];for(const folder of ['extension','server','demo','tests','scripts'])for(const name of (await readdir(path.join(root,folder))).sort()){if(!/\.(?:mjs|js|json|html|css)$/.test(name))continue;const file=`${folder}/${name}`;files.push({path:file,sha256:createHash('sha256').update(await readFile(path.join(root,file))).digest('hex')});}return files;}
 const checkedSources=await sourceVersions();
 const profile=await mkdtemp(path.join(os.tmpdir(),'clearbug-profile-'));
 const temp=await mkdtemp(path.join(os.tmpdir(),'clearbug-server-'));
 const results=[];let context,server,control,base,version;let mockCalls=0,allowMock=false,releaseMock=null,delayMock=false;
-const launch=()=>chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,acceptDownloads:true,downloadsPath:path.join(out,'downloads'),viewport:{width:1280,height:950},args:['--enable-unsafe-extension-debugging',`--disable-extensions-except=${root}/extension`,`--load-extension=${root}/extension`]});
+async function launch(){
+ const browser=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,acceptDownloads:true,downloadsPath:path.join(out,'downloads'),viewport:{width:1280,height:950},args:['--enable-unsafe-extension-debugging',`--disable-extensions-except=${root}/extension`,`--load-extension=${root}/extension`]});
+ // Keep the extension unchanged and route only this profile to a disposable server.
+ await browser.route('http://127.0.0.1:4318/**',async route=>{
+  try{
+   if(!server?.listening) return await route.abort();
+   const url=new URL(route.request().url());
+   url.port=String(server.address().port);
+   const response=await route.fetch({url:url.href,maxRedirects:0});
+   await route.fulfill({response});
+  }catch{await route.abort().catch(()=>{});}
+ });
+ return browser;
+}
 async function check(id,description,fn){try{const detail=await fn();results.push({id,description,status:'passed',detail:detail||null});console.log('PASS',id,description);}catch(e){results.push({id,description,status:'failed',error:e.message});console.log('FAIL',id,e.message);throw e;}finally{await save();}}
-async function save(){await writeFile(path.join(out,'results.json'),JSON.stringify({date:new Date().toISOString(),startedAtUTC,node:process.version,sourceVersions:checkedSources,browser:version,mode:'Real Chrome for Testing; runtime messages from extension page; no real OpenAI calls',results},null,2));}
+async function save(){await writeFile(path.join(out,'results.json'),JSON.stringify({date:new Date().toISOString(),startedAtUTC,node:process.version,sourceVersions:checkedSources,browser:version,mode:'Chrome for Testing, disposable profile. Playwright routes port 4318 to isolated loopback server. OpenAI stub only.',results},null,2));}
 const msg=(type,extra={})=>control.evaluate(async({type,extra})=>{const r=await chrome.runtime.sendMessage({type,...extra});if(!r.ok)throw Error(r.error);return r.data;},{type,extra});
 const settle=()=>new Promise(r=>setTimeout(r,200));
 try{
@@ -37,9 +50,12 @@ try{
   if(delayMock)await new Promise(resolve=>{releaseMock=resolve;});
   const input=JSON.parse(JSON.parse(options.body).input);
   const result=input.mode==='questions'?{questions:[{id:'q1',text:'Какой результат ожидался?'}],claims:[]}:{questions:[],claims:['title','summary','steps','actual','expected','environment','errors'].map(section=>section==='summary'?{section,text:input.sources.find(s=>s.id==='description').text,kind:'user',sourceIds:['description']}:{section,text:'Неизвестно в тестовой фикстуре.',kind:'unknown',sourceIds:[]})};
+  if(input.mode==='report' && input.sources.some(s=>s.id.startsWith('error-') && s.text.includes('DEMO-02'))){
+   result.claims=result.claims.filter(c=>c.section!=='errors');
+  }
   return new Response(JSON.stringify({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(result)}]}],usage:{input_tokens:10,output_tokens:10,total_tokens:20}}),{status:200,headers:{'Content-Type':'application/json','x-request-id':'mock-browser-test'}});
  }});
- await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4318,'127.0.0.1',resolve);});
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
  const page=await context.newPage();await page.goto('http://127.0.0.1:4318/demo/?marker=CB_URL_SECRET#CB_FRAGMENT');
  control=await context.newPage();await control.goto(base+'/popup.html');
  const tab=await control.evaluate(async()=>{const tabs=await chrome.tabs.query({});return tabs.find(t=>t.url?.startsWith('http://127.0.0.1:4318/demo/'));});assert.ok(tab);
@@ -170,10 +186,191 @@ try{
   const title='Неизвестно в тестовой фикстуре.';assert.equal(await control.locator('#title').inputValue(),title);assert.equal(await control.getByRole('textbox',{name:'Заголовок — правка',exact:true}).inputValue(),title);assert.equal(await control.locator('#reports .selected').innerText(),title);assert.ok((await control.locator('#markdown').textContent()).startsWith('# '+title+'\n'));
   assert.equal((await msg('STATE')).reports[fresh.id].titleEvidence.manual,false);
  });
+ let shop, shopTab, featureId;
+ async function openShop(suffix='?q=CB_QUERY_PRIVATE#CB_HASH_PRIVATE'){
+  shop=await context.newPage();
+  await shop.goto('http://127.0.0.1:4318/demo/'+suffix);
+  await shop.bringToFront();
+  const cdp=await context.browser().newBrowserCDPSession();
+  const target=(await cdp.send('Target.getTargets',{filter:[{type:'tab'}]})).targetInfos.find(t=>t.url===shop.url());
+  await cdp.send('Extensions.triggerAction',{id:extensionId,targetId:target.targetId});
+  await settle();
+  const popup=context.pages().find(p=>p!==control&&p.url()===base+'/popup.html');
+  if(popup)await popup.close();
+  shopTab=await control.evaluate(async url=>(await chrome.tabs.query({})).find(t=>t.url===url)?.id,shop.url());
+  assert.ok(shopTab);
+ }
+ await check('B-15','Базовый режим не содержит подписей, пути и текста ошибок. Дополнительные параметры выбираются в окне расширения',async()=>{
+  const state=await msg('STATE'),old=state.reports[id];
+  assert.ok(old.events.every(e=>!e.name&&!e.message));
+  assert.equal(old.session.pathname,undefined);
+  assert.deepEqual(state.options,{clicks:true,errors:true,environment:true,names:false,pathname:false,messages:false});
+  await control.goto(base+'/popup.html');
+  await control.locator('.settings summary').click();
+  for(const name of ['names','pathname','messages']){
+   const box=control.locator('input[name="'+name+'"]');
+   await box.check();
+   await control.waitForFunction(()=>!document.getElementById('options').disabled);
+   assert.equal((await msg('STATE')).options[name],true);
+  }
+  await control.locator('main').scrollIntoViewIfNeeded();
+  await control.screenshot({path:path.join(out,'settings.png'),clip:{x:0,y:0,width:390,height:Math.ceil(await control.locator('main').evaluate(el=>el.offsetTop+el.offsetHeight))}});
+  await context.close(); context=await launch();
+  control=await context.newPage();await control.goto(base+'/popup.html');
+  assert.ok(Object.values((await msg('STATE')).options).every(Boolean));
+ });
+ await check('B-16','После перезапуска включённые параметры действуют. Сбор защищён от смены настроек на ходу',async()=>{
+  await openShop();
+  const r=await msg('START',{tabId:shopTab});featureId=r.id;
+  assert.equal(r.session.pathname,'/demo/');assert.ok(r.session.environment.language);
+  await assert.rejects(msg('SET_OPTIONS',{options:{}}),/остановите сбор/);
+  await shop.locator('#plus').click();await shop.locator('#checkout').click();await settle();
+  const data=(await msg('STATE')).reports[featureId];
+  assert.equal(data.events[0].name,'Увеличить количество');
+  assert.equal(data.events[1].name,'Оформить заказ');
+  assert.match(data.events[2].message,/DEMO-02: checkout confirmation unavailable/);
+  assert.doesNotMatch(JSON.stringify(data),/CB_QUERY_PRIVATE|CB_HASH_PRIVATE/);
+  await msg('STOP');
+ });
+ await check('B-17','Редактор, предпросмотр и экспорт показывают один путь, подпись, ручное уточнение и текст ошибки',async()=>{
+  await control.goto(base+'/editor.html?id='+featureId);
+  await control.locator('#description').fill('После нажатия «Оформить заказ» подтверждение не появилось.');
+  await control.locator('#events input').first().fill('Увеличил количество товара до двух');
+  await control.locator('#title').fill('Не удаётся оформить заказ');
+  await control.locator('#save').click();await settle();
+  await control.reload();
+  await control.locator('#events input').first().waitFor();
+  assert.match(await control.locator('#page-address').innerText(),/4318\/demo\//);
+  assert.match(await control.locator('#events strong').first().innerText(),/Увеличить количество/);
+  assert.match(await control.locator('.error-text').innerText(),/checkout confirmation unavailable/);
+  const eventBox=control.locator('#events').locator('..');
+  await eventBox.screenshot({path:path.join(out,'collected.png')});
+  const calls=mockCalls;
+  await control.locator('#questions').click();await control.locator('#preview').waitFor();
+  const packet=JSON.parse(await control.locator('#payload').textContent());
+  const sources=JSON.parse(packet.input).sources;
+  assert.equal(sources.find(x=>x.text.includes('Увеличил количество')).kind,'user');
+  assert.equal(sources.find(x=>x.text.includes('Увеличить количество')).kind,'collected');
+  assert.equal(mockCalls,calls);await control.locator('#cancel').click();
+  await control.locator('#manual-draft').click();await settle();
+  const pending=control.waitForEvent('download');await control.locator('#export').click();
+  const download=await pending;
+  await download.saveAs(path.join(out,'options-report.md'));
+  const md=await readFile(path.join(out,'options-report.md'),'utf8');
+  for(const data of [packet.input,md]){
+   for(const expected of ['Увеличить количество','Увеличил количество','Оформить заказ','checkout confirmation unavailable','127.0.0.1:4318/demo/'])assert.ok(data.includes(expected),expected);
+   assert.doesNotMatch(data,/CB_QUERY_PRIVATE|CB_HASH_PRIVATE|data:image/);
+  }
+  assert.equal(md,await control.locator('#markdown').textContent());
+ });
+ await check('B-18','Вложенная ссылка, aria-labelledby, неизвестная кнопка и Promise без чтения объектов',async()=>{
+  await shop.bringToFront();
+  await shop.evaluate(()=>{
+    document.querySelector('main').innerHTML='<a href="/private?token=SECRET" id="a"><span>View cart</span></a><span id="caption">Оплатить</span><button aria-labelledby="caption" id="labelled">₽</button><button id="empty"></button>';
+    document.querySelector('#a').onclick=e=>e.preventDefault();
+  });
+  const r=await msg('START',{tabId:shopTab});
+  for(const s of ['#a span','#labelled','#empty'])await shop.locator(s).click();
+  await shop.evaluate(()=>{Promise.reject(new Error('Checkout failed'));Promise.reject({message:'IGNORED_OBJECT'});});
+  await settle();await msg('STOP');
+  const data=(await msg('STATE')).reports[r.id];
+  assert.equal(data.events[0].control,'link');assert.equal(data.events[0].name,'View cart');
+  assert.equal(data.events[1].name,'Оплатить');assert.equal(data.events[2].name,undefined);
+  assert.ok(data.events.some(e=>e.category==='unhandledrejection'&&e.message==='Checkout failed'));
+  assert.doesNotMatch(JSON.stringify(data),/IGNORED_OBJECT|SECRET/);
+ });
+ await check('B-19','Даже при включённых дополнениях поля, редактируемый текст, чувствительные подписи и ошибки отбрасываются',async()=>{
+  await shop.evaluate(()=>{
+   document.querySelector('main').innerHTML='<input id="p" type="password" value="DO_NOT_READ"><button aria-labelledby="p" id="anon"></button><button id="contact">alice@example.test</button><div role="button" id="edit" contenteditable="true">PRIVATE_EDIT</div><button id="wrapper">PRIVATE_FORM<input value="PRIVATE_VALUE"></button>';
+  });
+  const r=await msg('START',{tabId:shopTab});
+  for(const s of ['#p','#anon','#contact','#edit','#wrapper'])await shop.locator(s).click();
+  await shop.evaluate(()=>{Promise.reject(new Error('password: DO_NOT_READ'));setTimeout(()=>{throw Error('token=CB_PRIVATE')},0);});
+  await settle();await msg('STOP');
+  const saved=(await msg('STATE')).reports[r.id];
+  assert.ok(saved.events.length>=7);
+  assert.ok(saved.events.every(e=>!e.message&&!e.name));
+  assert.doesNotMatch(JSON.stringify(saved),/PRIVATE|DO_NOT_READ|alice/);
+ });
+ await check('B-20','Отключение кликов, ошибок и окружения. Ранее собранные факты не меняются',async()=>{
+  await msg('SET_OPTIONS',{options:{clicks:false,errors:false,environment:false,names:true,messages:true}});
+  const r=await msg('START',{tabId:shopTab});await shop.locator('#contact').click();
+  await shop.evaluate(()=>{Promise.reject('Unhandled test');});await settle();await msg('STOP');
+  const s=await msg('STATE');assert.equal(s.reports[r.id].events.length,0);
+  assert.equal(s.reports[r.id].session.environment,null);assert.equal(s.reports[r.id].session.pathname,undefined);
+  assert.equal(s.options.names,false);assert.equal(s.options.messages,false);
+  assert.equal(s.reports[featureId].events[0].name,'Увеличить количество');
+  await msg('SET_OPTIONS',{options:{}});
+ });
+ await check('B-21','Другая разметка и адрес вне стенда. Английские подписи и отказ от чувствительного пути',async()=>{
+  await msg('SET_OPTIONS',{options:{names:true,pathname:true,messages:true}});
+  const other=await context.newPage();
+  const url='https://alternate.example.test/reset/shortvalue?marker=private#hidden';
+  await other.route('https://alternate.example.test/**',route=>route.fulfill({
+    contentType:'text/html',body:'<button title="Save changes"><span aria-hidden="true">+</span></button><a href="/none" role="button">Add to cart</a>'
+  }));
+  await other.goto(url);await other.bringToFront();
+  const cdp=await context.browser().newBrowserCDPSession();
+  const target=(await cdp.send('Target.getTargets',{filter:[{type:'tab'}]})).targetInfos.find(t=>t.url===url);
+  await cdp.send('Extensions.triggerAction',{id:extensionId,targetId:target.targetId});await settle();
+  const popup=context.pages().find(p=>p!==control&&p.url()===base+'/popup.html');
+  if(popup)await popup.close();
+  const tabId=await control.evaluate(async url=>(await chrome.tabs.query({})).find(t=>t.url===url).id,url);
+  const r=await msg('START',{tabId});
+  await other.evaluate(()=>document.querySelector('a').onclick=e=>e.preventDefault());
+  await other.locator('button span').click();await other.locator('a').click();await settle();
+  await msg('STOP');
+  const data=(await msg('STATE')).reports[r.id];
+  assert.equal(data.session.origin,'https://alternate.example.test');assert.equal(data.session.pathname,'');
+  assert.deepEqual(data.events.map(e=>e.name),['Save changes','Add to cart']);
+  assert.doesNotMatch(JSON.stringify(data),/shortvalue|marker=private|#hidden/);
+  return 'Синтетическая страница загружена через Playwright в отдельном origin. Реальный сторонний сайт не использовался.';
+ });
+ function assertSections(md){
+  const section=name=>md.split('## '+name+'\n')[1].split('\n## ')[0];
+  assert.match(section('Ошибки JavaScript'),/DEMO-02: checkout confirmation unavailable[\s\S]*Собрано.*error-/);
+  assert.match(section('Окружение'),/Chrome\/[\s\S]*область просмотра[\s\S]*environment/i);
+  assert.match(section('Шаги'),/Увеличить количество[\s\S]*Сообщено пользователем.*label-event-[\s\S]*Оформить заказ/);
+ }
+ await check('B-22','Экспорт ручного и старого черновика заполняет разделы шагов, окружения и ошибок',async()=>{
+  assertSections(await readFile(path.join(out,'options-report.md'),'utf8'));
+  const r=(await msg('STATE')).reports[featureId];
+  const claims=r.claims.filter(c=>!['steps','environment','errors'].includes(c.section));
+  await msg('UPDATE',{reportId:featureId,patch:{claims}});
+  await control.goto(base+'/editor.html?id='+featureId);
+  const error=control.getByRole('textbox',{name:'Ошибки JavaScript — правка',exact:true});
+  await error.waitFor();
+  assert.match(await error.inputValue(),/DEMO-02/);
+  const pending=control.waitForEvent('download');await control.locator('#export').click();
+  await (await pending).saveAs(path.join(out,'restored-draft.md'));
+  const md=await readFile(path.join(out,'restored-draft.md'),'utf8');
+  assertSections(md);assert.equal(md,await control.locator('#markdown').textContent());
+ });
+ await check('B-23','Тестовый ответ ИИ пропустил ошибки и отметил шаги и окружение неизвестными',async()=>{
+  await control.locator('#generate').click();await control.locator('#preview').waitFor();
+  await control.locator('#consent').check();await control.locator('#send').click();
+  await control.waitForFunction(()=>document.querySelector('#message').textContent.includes('Получен ИИ-черновик'));
+  assertSections(await control.locator('#markdown').textContent());
+  const pending=control.waitForEvent('download');await control.locator('#export').click();
+  await (await pending).saveAs(path.join(out,'mock-draft.md'));
+  assertSections(await readFile(path.join(out,'mock-draft.md'),'utf8'));
+  const error=control.getByRole('textbox',{name:'Ошибки JavaScript — правка',exact:true});
+  await error.fill('Проверил текст сообщения вручную');
+  await control.locator('#save').click();
+  await control.waitForFunction(()=>document.querySelector('#message').textContent.includes('Отчёт сохранён'));
+  await control.reload();await error.waitFor();
+  assert.equal(await error.inputValue(),'Проверил текст сообщения вручную');
+  const edited=await control.locator('#markdown').textContent();
+  assert.match(edited,/## Ошибки JavaScript\nПроверил текст сообщения вручную[\s\S]*?Сообщено пользователем.*edit-/);
+  await control.locator('#generate').click();await control.locator('#preview').waitFor();
+  await control.locator('#consent').check();await control.locator('#send').click();
+  await control.waitForFunction(()=>document.querySelector('#message').textContent.includes('Получен ИИ-черновик'));
+  assert.equal(await error.inputValue(),'Проверил текст сообщения вручную');
+ });
  assert.deepEqual(await sourceVersions(),checkedSources,'Source files changed during browser checks');
  await mkdir(path.join(root,'evidence/history'),{recursive:true});
- try{await copyFile(path.join(root,'evidence/qa-source-versions.json'),path.join(root,'evidence/history/qa-source-versions-before-title-fix.json'),1);}catch(e){if(!['ENOENT','EEXIST'].includes(e.code))throw e;}
- await writeFile(path.join(root,'evidence/qa-source-versions.json'),JSON.stringify({checkedAtUTC:new Date().toISOString(),checkedBy:'coordinator; API regression reviewed separately in no-cost-qa.md',browserResults:'browser-current/results.json',files:checkedSources},null,2)+'\n');
+ try{await copyFile(path.join(root,'evidence/qa-source-versions.json'),path.join(root,'evidence/history/qa-source-versions-before-draft-fix.json'),1);}catch(e){if(!['ENOENT','EEXIST'].includes(e.code))throw e;}
+ await writeFile(path.join(root,'evidence/qa-source-versions.json'),JSON.stringify({checkedAtUTC:new Date().toISOString(),checkedBy:'ClearBug 0.2.0 automated browser checks',browserResults:'draft-fix/browser/results.json',files:checkedSources},null,2)+'\n');
  console.log('Browser checks complete.');
 }catch(error){console.error(error.stack);process.exitCode=1;}
 finally{await save();await context?.close();if(server)await new Promise(r=>server.close(r));}

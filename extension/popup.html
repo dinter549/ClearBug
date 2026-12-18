@@ -1,1 +1,47 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ClearBug</title><link rel="stylesheet" href="styles.css"></head><body class="popup"><header><span class="brand-mark">C</span><div><h1>ClearBug</h1><p class="muted">Trace · свидетельства ошибки</p></div></header><main><p id="status" role="status">Проверяем состояние…</p><button id="start" class="primary">Начать сбор в этой вкладке</button><button id="stop" disabled>Остановить сбор</button><div class="notice"><strong>Снимок остаётся локальным.</strong><p>Поля, iframe и canvas скрываются. Текст, показанный сайтом вне полей, может остаться. Проверьте страницу; не используйте секретные данные.</p><label><input id="safe-shot" type="checkbox"> На странице нет секретов вне полей</label></div><button id="capture" disabled>Сделать защищённый скриншот</button><button id="editor">Открыть отчёты</button><p class="muted small">Собираются клики и сигналы JS-ошибок. Значения полей, текст страницы и сеть не читаются. Перезагрузка завершает сбор.</p><p id="error" class="error" role="alert"></p></main><script src="popup.js" type="module"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearBug</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <header>
+    <span class="brand-mark">C</span>
+    <div><h1>ClearBug</h1><p class="muted">Trace · запись действий</p></div>
+  </header>
+  <main>
+    <p id="status" role="status">Проверяем состояние…</p>
+    <p id="error" class="error" role="alert"></p>
+    <details class="settings">
+      <summary>Настройки сбора <span id="option-count"></span></summary>
+      <fieldset id="options" disabled>
+        <legend>Сведения о сеансе</legend>
+        <label><input type="checkbox" name="clicks">Клики</label>
+        <label><input type="checkbox" name="errors">Ошибки JavaScript</label>
+        <label><input type="checkbox" name="environment">Браузер, язык и размер страницы</label>
+        <p class="extra-heading">Дополнительные данные</p>
+        <label><input type="checkbox" name="names">Названия кнопок и ссылок</label>
+        <label><input type="checkbox" name="pathname">Путь страницы без параметров</label>
+        <label><input type="checkbox" name="messages">Текст ошибок JavaScript</label>
+      </fieldset>
+      <p class="small muted">Выбор сохраняется для следующих запусков на всех сайтах этого профиля. Подписи, путь и ошибки могут содержать личные данные. Проверьте их перед отправкой или экспортом.</p>
+    </details>
+    <p id="extra-state" class="small" hidden></p>
+    <div class="two-buttons">
+      <button id="start" class="primary" disabled>Начать сбор в этой вкладке</button>
+      <button id="stop" disabled>Остановить сбор</button>
+    </div>
+    <p class="muted small">Значения полей и нажатия клавиш не записываются. Перезагрузка завершает сбор.</p>
+    <div class="notice">
+      <strong>Снимок остаётся на компьютере</strong>
+      <p>Поля будут скрыты. Текст за их пределами может остаться на снимке.</p>
+      <label><input id="safe-shot" type="checkbox">На странице нет секретов вне полей</label>
+    </div>
+    <button id="capture" disabled>Сделать защищённый скриншот</button>
+    <button id="editor">Открыть отчёты</button>
+  </main>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

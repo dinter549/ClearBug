@@ -124,7 +124,7 @@ export function createApp(config, { fetchImpl = globalThis.fetch, now = () => Da
       }
       if (health && req.method === 'GET') {
         sendJson(res, 200, {
-          ok: true, version: '0.1.0', model: config.model, keyConfigured: Boolean(config.key),
+          ok: true, version: '0.2.0', model: config.model, keyConfigured: Boolean(config.key),
           extensionConfigured: Boolean(config.origin), originMatches: Boolean(origin && origin === config.origin),
           previewTtlSeconds: config.previewTtlMs / 1000, maxOutputTokens: config.maxOutputTokens,
         }); return;

@@ -1,4 +1,9 @@
 import {newReport,safeOrigin,cleanText,LIMITS,verifyClaims,sourcesFor,normalizeTitle,syncTitle,reviseTitle} from './model.mjs';
+import {collectionOptions,filteredPath,extraEvidence} from './collection.mjs';
+async function settings(){
+ const v=await chrome.storage.local.get(['collectionOptions']);
+ return collectionOptions(v.collectionOptions);
+}
 let queue=Promise.resolve();
 function serial(fn){const run=queue.then(fn);queue=run.catch(()=>{});return run;}
 const state=async()=>{const v=await chrome.storage.local.get(['reports','lastReportId']);let migrated=false;for(const r of Object.values(v.reports||{})){if(!r.titleEvidence)migrated=true;normalizeTitle(r);}if(migrated)await chrome.storage.local.set({reports:v.reports});return {reports:v.reports||{},lastReportId:v.lastReportId||null};};
@@ -20,14 +25,18 @@ async function start(tabId){
  const tab=await chrome.tabs.get(tabId),origin=safeOrigin(tab.url);if(!origin)throw new Error('Сбор поддерживается только на обычных HTTP(S)-страницах. Откройте учебный сайт.');
  await stop('Начата новая сессия');
  const s=await state();if(Object.keys(s.reports).length>=LIMITS.reports)throw new Error('Достигнут лимит 30 отчётов. Экспортируйте и удалите ненужные.');
- const [{result:environment}]=await chrome.scripting.executeScript({target:{tabId},func:()=>({userAgent:navigator.userAgent,platform:navigator.platform,language:navigator.language,viewport:{width:innerWidth,height:innerHeight},time:new Date().toISOString()})});
+ const options=await settings();
+ const [{result:environment}]=options.environment ? await chrome.scripting.executeScript({target:{tabId},func:()=>({userAgent:navigator.userAgent,platform:navigator.platform,language:navigator.language,viewport:{width:innerWidth,height:innerHeight},time:new Date().toISOString()})}) : [{result:null}];
  const id=crypto.randomUUID(),sessionId=crypto.randomUUID(),eventName=`clearbug-${crypto.randomUUID()}`;
- const report=newReport(id,tabId,origin,environment);s.reports[id]=report;s.lastReportId=id;await write(s);await chrome.storage.session.set({active:{reportId:id,tabId,sessionId}});
+ const report=newReport(id,tabId,origin,environment);
+ report.session.options=options;
+ if(options.pathname) report.session.pathname=filteredPath(tab.url);
+ s.reports[id]=report;s.lastReportId=id;await write(s);await chrome.storage.session.set({active:{reportId:id,tabId,sessionId}});
  try{
-  await chrome.scripting.executeScript({target:{tabId},world:'ISOLATED',func:(config)=>{globalThis.__clearbugConfig=config;},args:[{sessionId,eventName}]});
+  await chrome.scripting.executeScript({target:{tabId},world:'ISOLATED',func:(config)=>{globalThis.__clearbugConfig=config;},args:[{sessionId,eventName,options}]});
   await chrome.scripting.executeScript({target:{tabId},files:['collector.js']});
-  await chrome.scripting.executeScript({target:{tabId},world:'MAIN',func:(name)=>{globalThis.__clearbugErrorChannel=name;},args:[eventName]});
-  await chrome.scripting.executeScript({target:{tabId},world:'MAIN',files:['page-errors.js']});
+  if(options.errors) await chrome.scripting.executeScript({target:{tabId},world:'MAIN',func:(channel)=>{globalThis.__clearbugErrorChannel=channel;},args:[{eventName,messages:options.messages}]});
+  if(options.errors) await chrome.scripting.executeScript({target:{tabId},world:'MAIN',files:['page-errors.js']});
   await chrome.action.setBadgeText({text:'REC'});await chrome.action.setBadgeBackgroundColor({color:'#d14444'});
  }catch{await stop('Не удалось подключить сборщик');throw new Error('Браузер запретил сбор на этой странице.');}
  return report;
@@ -44,7 +53,10 @@ async function addEvent(msg,sender){
   event={id:`error-${crypto.randomUUID()}`,type:'error',category:e.category,line:Number.isInteger(e.line)?Math.max(0,Math.min(e.line,1e7)):null,column:Number.isInteger(e.column)?Math.max(0,Math.min(e.column,1e7)):null,at:now};
  }
  const s=await state(),r=s.reports[a.reportId];if(!r)return;
- if(r.events.length>=40){await stop('Достигнут лимит 40 событий; начните новую сессию для продолжения');return;}
+ const options=collectionOptions(r.session.options);
+ if(e.type==='click' ? !options.clicks : !options.errors) return;
+ Object.assign(event,extraEvidence(e,options));
+ if(r.events.length>=LIMITS.events){await stop('Достигнут лимит 40 событий; начните новую сессию для продолжения');return;}
  r.events.push(event);r.updatedAt=now;await write(s);
 }
 async function capture(reportId,tabId){
@@ -107,7 +119,13 @@ async function handle(msg,sender){
  if(msg.type==='EVENT'){await addEvent(msg,sender);return {ok:true};}
  if(sender.id!==chrome.runtime.id||!sender.url?.startsWith(chrome.runtime.getURL('')))throw new Error('Команда доступна только интерфейсу ClearBug.');
  switch(msg.type){
-  case 'STATE':return {...await state(),active:await active()};
+  case 'STATE':return {...await state(),active:await active(),options:await settings()};
+  case 'SET_OPTIONS':{
+   if(await active()) throw new Error('Для изменения настроек остановите сбор.');
+   const options=collectionOptions(msg.options);
+   await chrome.storage.local.set({collectionOptions:options});
+   return options;
+  }
   case 'START':return start(msg.tabId);
   case 'STOP':return stop();
   case 'CAPTURE':return capture(msg.reportId,msg.tabId);

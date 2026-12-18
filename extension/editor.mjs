@@ -1,4 +1,5 @@
-import {sourcesFor,manualClaims,reviseClaim,markdown,actionText,KIND_NAMES,SECTION_NAMES,normalizeTitle,syncTitle,reviseTitle,applyAIClaims,clearDraft,reportTitle} from './model.mjs';
+import {addressInfo,coverage} from './collection.mjs';
+import {sourcesFor,manualClaims,completeEvidence,reviseClaim,markdown,actionText,KIND_NAMES,SECTION_NAMES,normalizeTitle,syncTitle,reviseTitle,applyAIClaims,clearDraft,reportTitle} from './model.mjs';
 const $=id=>document.getElementById(id),api='http://127.0.0.1:4318';
 let reports={},report=null,preview=null,timer=null,saving=Promise.resolve(),busy=false,revision=0;
 const message=(text,error=false)=>{$('message').textContent=text;$('message').className=error?'error':'';};
@@ -15,12 +16,42 @@ function list(){const box=$('reports');box.replaceChildren();for(const r of Obje
 function renderMarkdown(){if(!report)return;try{$('markdown').textContent=markdown(report);}catch(e){$('markdown').textContent=e.message;}}
 function renderClaims(){const box=$('claims');box.replaceChildren();if(!report.claims.length){box.append(el('p','Черновика пока нет. Уточните сведения с ИИ или соберите его вручную.','muted'));return;}for(const [i,c]of report.claims.entries()){const row=el('div',undefined,'claim');row.append(el('h3',SECTION_NAMES[c.section]),el('span',KIND_NAMES[c.kind],'pill'),el('span',c.sourceIds.length?c.sourceIds.join(', '):'Источника нет','small muted'));const area=el('textarea');area.value=c.text;area.maxLength=c.section==='title'?200:4000;area.setAttribute('aria-label',`${SECTION_NAMES[c.section]} — правка`);let editId=null;area.oninput=()=>{if(c.section==='title'){editId=reviseTitle(report,area.value,editId);$('title').value=report.title;}else if(!editId){reviseClaim(report,i,area.value);editId=report.claims[i].sourceIds[0];}else{report.claims[i].text=area.value;const edit=report.edits.find(e=>e.id===editId);if(edit)edit.text=area.value;}const spans=row.querySelectorAll('span');spans[0].textContent=KIND_NAMES.user;spans[1].textContent=report.claims[i].sourceIds.join(', ');changed();};row.append(area);box.append(row);}}
 function renderAnswers(){const box=$('answers');box.replaceChildren();for(const a of report.answers){const label=el('label',a.question);const input=el('textarea');input.value=a.text;input.maxLength=1500;input.placeholder='Ваш ответ или «не знаю»';input.oninput=()=>{a.text=input.value;changed(true);};label.append(input);box.append(label);}}
-function renderEvents(){const box=$('events');box.replaceChildren();let index=0;if(!report.events.length)box.append(el('p','Событий нет. Опишите шаги вручную в описании.','muted'));for(const event of report.events){const row=el('div',undefined,'event');row.append(el('span','Собрано','pill'),el('span',event.id,'small muted'),el('p',actionText(event,event.type==='click'?index++:0)));if(event.type==='click'){const label=el('label','Что вы сделали на этом шаге?');const input=el('input');input.value=report.labels[event.id]||'';input.maxLength=400;input.placeholder='Например: нажал «Отправить заказ» — сообщено вами';input.oninput=()=>{report.labels[event.id]=input.value;changed(true);};label.append(input);row.append(label);}box.append(row);}}
+function renderEvents(){
+ const box=$('events');
+ box.replaceChildren();
+ let index=0;
+ if(!report.events.length)box.append(el('p','Событий нет. Опишите шаги вручную в описании.','muted'));
+ for(const event of report.events){
+  const row=el('div',undefined,'event');
+  const step=index;
+  const click=event.type==='click';
+  if(click)index++;
+  const details=el('details');
+  const heading=click ? 'Шаг '+index+' · '+(event.name?
+   (event.control==='link'?'Ссылка':'Кнопка')+' «'+event.name+'»':'Клик по '+event.tag)
+   : event.category==='error'?'Ошибка JavaScript':'Отклонение Promise';
+  row.append(el('span','Собрано','pill'),el('strong',heading));
+  if(!click)row.append(el('p',event.message || 'Текст ошибки не сохранён.','error-text'));
+  details.append(el('summary',click?'Координаты, путь и время':'Позиция в коде и время'),
+   el('p',actionText(event,step)),el('p',event.id,'small muted'));
+  row.append(details);
+  if(click){
+   const label=el('label',event.name?'Ваше уточнение к шагу (необязательно)':'Что вы сделали на этом шаге?');
+   const input=el('input');input.value=report.labels[event.id]||'';input.maxLength=400;
+   input.placeholder='Например: выбрал две лампы';
+   input.oninput=()=>{report.labels[event.id]=input.value;changed(true);};
+   label.append(input);row.append(label);
+  }
+  box.append(row);
+ }
+}
 function select(id){revision++;invalidate();report=reports[id]?normalizeTitle(structuredClone(reports[id])):null;$('empty').hidden=!!report;$('report').hidden=!report;list();if(!report)return;
+ if(report.claims.length)report.claims=completeEvidence(report,report.claims);
  for(const field of ['title','description','actual','expected'])$(field).value=report[field]||'';
  $('report-heading').textContent='Баг-репорт';$('save-state').textContent='Сохранено локально';
  $('session').textContent=`Начало: ${report.session.startedAt}. ${report.session.stoppedAt?'Сбор завершён: '+report.session.stopReason:'Сбор ещё включён. Остановите его перед обработкой.'}`;
- $('environment').textContent=JSON.stringify({url:report.session.origin,urlLimit:'Путь, query и fragment исключены',...report.session.environment},null,2);
+ $('page-address').textContent='Адрес в начале сбора — '+addressInfo(report.session);
+ $('environment').textContent=coverage(report.session)+(report.session.environment?'\n'+JSON.stringify(report.session.environment,null,2):'');
  for(const key of ['opened','repeated','compared'])$(key).checked=!!report.manual[key];$('reproduction').value=report.manual.status;$('repro-comment').value=report.manual.comment;
  $('screenshot').hidden=!report.screenshot;$('no-screenshot').hidden=!!report.screenshot;if(report.screenshot)$('screenshot').src=report.screenshot.dataUrl;else $('screenshot').removeAttribute('src');
  renderEvents();renderAnswers();renderClaims();renderMarkdown();history.replaceState(null,'',`?id=${encodeURIComponent(report.id)}`);
@@ -42,9 +73,11 @@ async function send(){
   const questions=response.result?.questions;if(!Array.isArray(questions))throw new Error('Модель не вернула вопросы.');
   const previous=report.answers.filter(a=>a.text.trim());report.answers=[...previous,...questions.slice(0,Math.max(0,6-previous.length)).map(q=>({id:`answer-${crypto.randomUUID()}`,question:String(q.text).slice(0,300),text:''}))];renderAnswers();message(questions.length?'Ответьте на вопросы. Затем подготовьте новый запрос для отчёта.':'Модель не задала дополнительных вопросов. Проверьте полноту сведений самостоятельно.');
  }else{
-  applyAIClaims(report,response.result?.claims,pending.sources);$('title').value=report.title;renderClaims();list();message('Получен ИИ-черновик. Проверьте утверждения и источники; воспроизведение ещё не подтверждено.');
+  applyAIClaims(report,response.result?.claims,pending.sources);$('title').value=report.title;renderClaims();list();
  }
- report.aiMeta={model:response.model,requestId:response.requestId,at:new Date().toISOString()};await save();renderMarkdown();health().catch(()=>{});
+ report.aiMeta={model:response.model,requestId:response.requestId,at:new Date().toISOString()};await save();renderMarkdown();
+ if(pending.mode==='report' && report.id===pending.reportId && revision===pending.revision)message('Получен ИИ-черновик. Проверьте утверждения и источники; воспроизведение ещё не подтверждено.');
+ health().catch(()=>{});
 }
 let titleEditId=null;
 $('title').oninput=()=>{titleEditId=reviseTitle(report,$('title').value,titleEditId);renderClaims();changed();};

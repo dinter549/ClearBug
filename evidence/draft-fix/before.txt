@@ -1,0 +1,121 @@
+✖ Manual draft and direct export put each fact in its own section with valid sources (1.673625ms)
+✖ Previously saved draft gets missing sections on export without mutating original data (0.525667ms)
+✖ AI unknowns give way to recorded facts, leaving populated sections and manual edits intact (0.328792ms)
+✖ Disabled categories and empty recordings are distinguished without inferring success (0.142333ms)
+✖ Multiple errors, Promise rejection without text and unnamed clicks stay in sequence (0.175ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39.263167
+
+✖ failing tests:
+
+test at tests/draft-evidence.test.mjs:36:1
+✖ Manual draft and direct export put each fact in its own section with valid sources (1.673625ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Шаг 1.*Увеличить количество[\s\S]*Шаг 2.*Оформить заказ/. Input:
+  
+  'Неизвестно: раздел не заполнен.\n'
+  
+      at checkSections (tests/draft-evidence.test.mjs:27:9)
+      at TestContext.<anonymous> (tests/draft-evidence.test.mjs:38:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.start (node:internal/test_runner/test:1307:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Неизвестно: раздел не заполнен.\n',
+    expected: /Шаг 1.*Увеличить количество[\s\S]*Шаг 2.*Оформить заказ/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/draft-evidence.test.mjs:44:1
+✖ Previously saved draft gets missing sections on export without mutating original data (0.525667ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Шаг 1.*Увеличить количество[\s\S]*Шаг 2.*Оформить заказ/. Input:
+  
+  'Неизвестно: раздел не заполнен.\n'
+  
+      at checkSections (tests/draft-evidence.test.mjs:27:9)
+      at TestContext.<anonymous> (tests/draft-evidence.test.mjs:48:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Неизвестно: раздел не заполнен.\n',
+    expected: /Шаг 1.*Увеличить количество[\s\S]*Шаг 2.*Оформить заказ/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/draft-evidence.test.mjs:51:1
+✖ AI unknowns give way to recorded facts, leaving populated sections and manual edits intact (0.328792ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Шаг 1.*Увеличить количество[\s\S]*Шаг 2.*Оформить заказ/. Input:
+  
+  'Нет данных\n\n_Происхождение: Неизвестно; источника нет._\n'
+  
+      at checkSections (tests/draft-evidence.test.mjs:27:9)
+      at TestContext.<anonymous> (tests/draft-evidence.test.mjs:55:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Нет данных\n\n_Происхождение: Неизвестно; источника нет._\n',
+    expected: /Шаг 1.*Увеличить количество[\s\S]*Шаг 2.*Оформить заказ/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/draft-evidence.test.mjs:65:1
+✖ Disabled categories and empty recordings are distinguished without inferring success (0.142333ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /отключён/. Input:
+  
+  'Неизвестно: раздел не заполнен.\n'
+  
+      at TestContext.<anonymous> (tests/draft-evidence.test.mjs:68:68)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Неизвестно: раздел не заполнен.\n',
+    expected: /отключён/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/draft-evidence.test.mjs:72:1
+✖ Multiple errors, Promise rejection without text and unnamed clicks stay in sequence (0.175ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Promise[\s\S]*Текст не сохранён[\s\S]*error-two[\s\S]*DEMO-02/. Input:
+  
+  'Неизвестно: раздел не заполнен.\n'
+  
+      at TestContext.<anonymous> (tests/draft-evidence.test.mjs:77:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Неизвестно: раздел не заполнен.\n',
+    expected: /Promise[\s\S]*Текст не сохранён[\s\S]*error-two[\s\S]*DEMO-02/,
+    operator: 'match',
+    diff: 'simple'
+  }
